@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#0e241f" />
+<meta name="theme-color" content="#0e221d" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="重庆创航包装科技有限公司 · 电子宣传画册" />
-<meta property="og:description" content="诚信经营 顾客至上 · 点击浏览全套高清企业宣传画册" />
+<meta property="og:description" content="诚信经营 顾客至上 · 全程统一A3高清整页画册，手机秒开浏览" />
 <meta property="og:image" content="https://fjy-2131.github.io/chuanghang-brochure/share-cover.jpg" />
 <title>重庆创航包装科技有限公司 · 电子宣传画册</title>
 <style>
@@ -14,121 +14,340 @@
     --bg: #0c1714;
     --surface: rgba(14, 30, 26, 0.88);
     --brand: #7fb846;
-    --border: rgba(255,255,255,0.12);
+    --border: rgba(255, 255, 255, 0.12);
     --text: #f3f7f5;
-    --dim: rgba(235,245,240,0.68);
+    --dim: rgba(235, 245, 240, 0.68);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html {
     background: var(--bg);
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
   }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     color: var(--text);
-    background: linear-gradient(180deg, #10241f 0%, #0b1412 100%);
+    background: radial-gradient(ellipse 90% 60% at 50% 0%, #153129 0%, #0b1412 65%, #070d0c 100%);
+    min-height: 100vh;
     min-height: 100dvh;
-    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
   }
-  button {
-    font-family: inherit; color: inherit; background: none; border: none; cursor: pointer;
-    touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  body.flip-mode-active {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    display: flex;
+    flex-direction: column;
   }
-  /* Sticky Top Bar */
+  button, a {
+    font-family: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    text-decoration: none;
+  }
+
+  /* ==================== TOP BAR ==================== */
   .topbar {
-    position: sticky; top: 0; z-index: 100;
-    padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    padding: calc(9px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) 9px calc(12px + env(safe-area-inset-left, 0px));
     background: var(--surface);
     border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
   }
-  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
   .logo {
     width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0;
     background: linear-gradient(135deg, #1b5947, #10352b);
-    border: 1px solid rgba(127,184,70,0.5);
-    display: grid; place-items: center; font-weight: 800; font-size: 12px; color: #9be15d;
+    border: 1px solid rgba(127, 184, 70, 0.5);
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 12px; color: #9be15d;
   }
-  .btext { min-width: 0; }
-  .bname { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bsub  { font-size: 11px; color: var(--dim); }
-  .actions { display: flex; gap: 7px; flex-shrink: 0; }
+  .btext { min-width: 0; line-height: 1.25; }
+  .bname {
+    font-size: 13.5px; font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .bsub {
+    font-size: 11px; color: var(--dim);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .controls {
+    display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+  }
+  .mode-switch {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
+  }
+  .mode-tab {
+    height: 28px; padding: 0 9px; border-radius: 7px;
+    font-size: 11.5px; font-weight: 600; color: var(--dim);
+    transition: background 160ms, color 160ms;
+  }
+  .mode-tab.active {
+    background: var(--brand);
+    color: #091b12;
+  }
   .pill-btn {
-    height: 34px; padding: 0 12px; border-radius: 9px; font-size: 12px; font-weight: 600;
-    background: rgba(255,255,255,0.08); border: 1px solid var(--border);
-    display: inline-flex; align-items: center; gap: 5px;
+    height: 32px; padding: 0 10px; border-radius: 9px;
+    font-size: 12px; font-weight: 600;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    transition: transform 100ms var(--ease), background 140ms;
   }
-  .pill-btn:active { transform: scale(0.96); background: rgba(127,184,70,0.22); }
-  .pill-btn.green { background: var(--brand); color: #0a1b13; border-color: transparent; text-decoration: none; }
+  .pill-btn:active { transform: scale(0.95); background: rgba(127, 184, 70, 0.22); }
+  .pill-btn.green { background: var(--brand); color: #091b12; border-color: transparent; }
 
-  /* Vertical Full-Page Feed (Instant Load, Zero Spine, Pinch-to-Zoom Native!) */
-  .feed {
-    max-width: 1080px;
+  @media (max-width: 460px) {
+    .bsub { display: none; }
+    .mode-tab { padding: 0 7px; font-size: 11px; }
+    .pill-btn { padding: 0 8px; font-size: 11.5px; }
+  }
+
+  /* ==================== MODE 1: UNIFORM A3 VERTICAL SCROLL ==================== */
+  .scroll-view {
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 14px 10px 24px;
+    padding: 14px 10px calc(82px + env(safe-area-inset-bottom, 0px));
     display: flex;
     flex-direction: column;
     gap: 14px;
   }
-  .page-card {
+  body.flip-mode-active .scroll-view { display: none; }
+
+  .a3-card {
+    width: 100%;
     background: #ffffff;
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.42);
-    position: relative;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   }
-  .page-card.cover-card {
-    max-width: 560px;
+  .a3-img-wrap {
     width: 100%;
-    margin: 0 auto;
-  }
-  .page-card img {
-    display: block;
-    width: 100%;
-    height: auto;
+    aspect-ratio: 420 / 297;
     background: #eef2f0;
+    position: relative;
+    overflow: hidden;
   }
-  .page-tag {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 7px 12px;
+  .a3-img-wrap img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .a3-bar {
+    padding: 8px 12px;
     background: #10211c;
-    color: var(--dim);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
     font-size: 12px;
+    color: var(--dim);
   }
-  .page-tag strong { color: #e9f5ec; font-weight: 600; }
-  .zoom-hint { font-size: 11px; color: #9be15d; }
+  .a3-bar strong { color: #eef7f1; font-weight: 600; }
+  .a3-quick-btns {
+    display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+  }
+  .mini-zoom-btn {
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #b7ef7d;
+    background: rgba(127, 184, 70, 0.14);
+    border: 1px solid rgba(127, 184, 70, 0.35);
+  }
+  .mini-zoom-btn:active { background: rgba(127, 184, 70, 0.3); transform: scale(0.96); }
 
-  /* Fullscreen Lightbox for tap-to-inspect high-res */
+  /* ==================== MODE 2: UNIFORM A3 RIGHT-EDGE FLIP (NO CENTER SPINE!) ==================== */
+  .flip-view {
+    display: none;
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    flex-direction: column;
+  }
+  body.flip-mode-active .flip-view { display: flex; }
+
+  .flip-stage {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 12px;
+    touch-action: none;
+    overflow: hidden;
+  }
+  /* Uniform A3 full sheet stack — hinged on FAR LEFT EDGE, turns cleanly from RIGHT EDGE, ZERO center binding! */
+  .a3-deck {
+    position: relative;
+    width: var(--a3-w, 860px);
+    height: var(--a3-h, 608px);
+    perspective: 2400px;
+    -webkit-perspective: 2400px;
+  }
+  .a3-sheet {
+    position: absolute;
+    inset: 0;
+    border-radius: 5px;
+    overflow: hidden;
+    background: #ffffff;
+    transform-origin: left center;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62), 0 6px 16px rgba(0, 0, 0, 0.38);
+    will-change: transform, opacity;
+  }
+  .a3-sheet.animating {
+    transition: transform 440ms var(--ease), opacity 420ms ease;
+  }
+  .a3-sheet img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .a3-sheet .sheet-glare {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(0,0,0,0.06) 0%, rgba(255,255,255,0.14) 38%, rgba(0,0,0,0.32) 100%);
+    opacity: 0;
+  }
+
+  .flip-dock {
+    padding: 8px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .flip-dock-inner {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-btn {
+    height: 36px; padding: 0 12px; border-radius: 9px;
+    background: rgba(255,255,255,0.08); border: 1px solid var(--border);
+    font-size: 13px; font-weight: 600; flex-shrink: 0;
+  }
+  .nav-btn:disabled { opacity: 0.28; pointer-events: none; }
+  .nav-btn:active { transform: scale(0.95); background: rgba(127,184,70,0.22); }
+  .slider-box {
+    flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  }
+  .slider-info {
+    display: flex; justify-content: space-between; font-size: 11px; color: var(--dim);
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .slider-info strong { color: #fff; }
+  input[type="range"].a3-slider {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 20px; background: transparent;
+  }
+  input[type="range"].a3-slider::-webkit-slider-runnable-track {
+    height: 4px; border-radius: 999px; background: rgba(255,255,255,0.18);
+  }
+  input[type="range"].a3-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px;
+    border-radius: 50%; background: var(--brand); border: 2px solid #fff;
+  }
+
+  /* ==================== SMART READABLE LIGHTBOX (SOLVES MOBILE SMALL-TEXT ZOOM PAIN!) ==================== */
   .lightbox {
-    position: fixed; inset: 0; z-index: 300;
-    background: rgba(5,10,9,0.95);
+    position: fixed; inset: 0; z-index: 400;
+    background: rgba(6, 12, 10, 0.96);
     display: none; flex-direction: column;
   }
   .lightbox.open { display: flex; }
-  .lb-top {
-    padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
-    display: flex; justify-content: space-between; align-items: center;
-    color: #fff; font-size: 13px; border-bottom: 1px solid var(--border);
+  .lb-bar {
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: rgba(12, 24, 20, 0.94);
   }
-  .lb-body {
-    flex: 1; overflow: auto; -webkit-overflow-scrolling: touch;
-    display: flex; align-items: center; justify-content: center; padding: 12px;
+  .lb-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lb-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .lb-scroll {
+    flex: 1;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 10px;
   }
-  .lb-body img { max-width: 100%; max-height: 100%; transition: transform 180ms ease; }
-  .lb-body img.zoomed { max-width: none; max-height: none; width: 185%; }
+  .lb-scroll.fit-center { justify-content: center; }
+  .lb-scroll img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 4px;
+    background: #fff;
+  }
+  .lb-scroll img.read-zoom {
+    max-width: none;
+    max-height: none;
+    width: 195vw;
+    height: auto;
+  }
+  @media (min-width: 760px) {
+    .lb-scroll img.read-zoom { width: 145%; }
+  }
 
-  /* TOC Drawer */
+  /* ==================== BOTTOM CONTACT BAR (SCROLL MODE) ==================== */
+  .contact-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 180;
+    padding: 9px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--surface); border-top: 1px solid var(--border);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  body.flip-mode-active .contact-bar { display: none; }
+  .cinfo { font-size: 11.5px; color: var(--dim); line-height: 1.35; }
+  .cinfo strong { color: #fff; display: block; font-size: 13px; }
+
+  /* ==================== TOC DRAWER ==================== */
   .backdrop {
-    position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.55);
+    position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,0.55);
     opacity: 0; pointer-events: none; transition: opacity 200ms;
   }
   .backdrop.open { opacity: 1; pointer-events: auto; }
   .drawer {
-    position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 84vw); z-index: 210;
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 84vw); z-index: 310;
     background: #0f1d19; border-left: 1px solid var(--border);
-    transform: translateX(100%); transition: transform 260ms cubic-bezier(0.22,1,0.36,1);
+    transform: translateX(100%); transition: transform 260ms var(--ease);
     display: flex; flex-direction: column;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -147,67 +366,94 @@
     background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
     font-size: 13px; color: #eff6f2;
   }
-  .toc-btn:active { background: rgba(127,184,70,0.22); }
+  .toc-btn.active { background: rgba(127,184,70,0.18); border-color: rgba(127,184,70,0.55); }
   .drawer-ft {
     padding: 14px 16px; border-top: 1px solid var(--border);
     font-size: 12px; color: var(--dim); line-height: 1.7;
+    user-select: text; -webkit-user-select: text;
   }
-
-  /* Bottom Contact Bar */
-  .bottom-bar {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
-    padding: 9px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-    background: var(--surface); border-top: 1px solid var(--border);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  }
-  .bottom-info { font-size: 12px; color: var(--dim); }
-  .bottom-info strong { color: #fff; display: block; font-size: 13px; }
 </style>
 </head>
 <body>
   <img src="https://fjy-2131.github.io/chuanghang-brochure/share-cover.jpg" alt="重庆创航包装科技有限公司" style="position:fixed;left:-9999px;top:-9999px;width:300px;height:300px;opacity:0;pointer-events:none;" />
 
+  <!-- TOP BAR -->
   <header class="topbar">
     <div class="brand">
       <div class="logo">CH</div>
       <div class="btext">
         <div class="bname">重庆创航包装科技有限公司</div>
-        <div class="bsub">官方电子宣传画册 · 上下滑动浏览 · 点击放大</div>
+        <div class="bsub" id="subLabel">全程统一 A3 整页 · 共 11 页</div>
       </div>
     </div>
-    <div class="actions">
+    <div class="controls">
+      <div class="mode-switch" role="tablist" aria-label="浏览模式">
+        <button class="mode-tab active" id="tabScroll" role="tab" aria-selected="true">一滑到底</button>
+        <button class="mode-tab" id="tabFlip" role="tab" aria-selected="false">右侧翻页</button>
+      </div>
       <button class="pill-btn" id="tocBtn">目录</button>
-      <a class="pill-btn green" href="tel:13368131793">致电</a>
     </div>
   </header>
 
-  <main class="feed" id="feed"></main>
+  <!-- MODE 1: UNIFORM A3 VERTICAL SCROLL (DEFAULT — ZERO EFFORT FOR MOBILE CLIENTS!) -->
+  <main class="scroll-view" id="scrollView"></main>
 
-  <div class="bottom-bar">
-    <div class="bottom-info">
+  <!-- MODE 2: UNIFORM A3 RIGHT-EDGE SINGLE-SHEET FLIP (ZERO CENTER SPINE!) -->
+  <section class="flip-view" id="flipView">
+    <div class="flip-stage" id="flipStage">
+      <div class="a3-deck" id="a3Deck">
+        <div class="a3-sheet" id="sheetUnder"><img id="imgUnder" alt="" /></div>
+        <div class="a3-sheet" id="sheetTop">
+          <img id="imgTop" alt="宣传画册页面" />
+          <div class="sheet-glare" id="sheetGlare"></div>
+        </div>
+      </div>
+    </div>
+    <div class="flip-dock">
+      <div class="flip-dock-inner">
+        <button class="nav-btn" id="prevBtn">上一页</button>
+        <div class="slider-box">
+          <div class="slider-info">
+            <strong id="flipPageNum">第 1 / 11 页</strong>
+            <span id="flipPageTitle">封面封底 · 重庆创航包装科技有限公司</span>
+          </div>
+          <input type="range" class="a3-slider" id="flipSlider" min="0" max="10" step="1" value="0" aria-label="页码" />
+        </div>
+        <button class="nav-btn" id="nextBtn">下一页</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM CONTACT BAR (SCROLL MODE) -->
+  <footer class="contact-bar">
+    <div class="cinfo">
       <strong>重庆创航包装科技有限公司</strong>
       重庆市永川三教工业园区 · 13368131793
     </div>
     <a class="pill-btn green" href="tel:13368131793">一键拨号咨询</a>
-  </div>
+  </footer>
 
-  <!-- Lightbox -->
+  <!-- SMART READABLE LIGHTBOX -->
   <div class="lightbox" id="lightbox">
-    <div class="lb-top">
-      <span id="lbTitle">大图查看（点击图片放大/还原）</span>
-      <button class="pill-btn" id="lbClose">关闭</button>
+    <div class="lb-bar">
+      <span class="lb-title" id="lbTitle">放大阅读</span>
+      <div class="lb-actions">
+        <button class="pill-btn" id="lbLeftBtn">看左半页</button>
+        <button class="pill-btn" id="lbRightBtn">看右半页</button>
+        <button class="pill-btn" id="lbFitBtn">整页</button>
+        <button class="pill-btn green" id="lbCloseBtn">关闭</button>
+      </div>
     </div>
-    <div class="lb-body" id="lbBody">
+    <div class="lb-scroll fit-center" id="lbScroll">
       <img id="lbImg" alt="放大预览" />
     </div>
   </div>
 
-  <!-- TOC Drawer -->
+  <!-- TOC DRAWER -->
   <div class="backdrop" id="backdrop"></div>
   <aside class="drawer" id="drawer">
     <div class="drawer-hd">
-      <span>画册目录（共 12 页）</span>
+      <span>画册目录（全程统一 A3 · 11 页）</span>
       <button class="pill-btn" id="closeToc">关闭</button>
     </div>
     <div class="drawer-list" id="tocList"></div>
@@ -215,60 +461,285 @@
       <strong style="color:#fff">重庆创航包装科技有限公司</strong><br/>
       地址：重庆市永川三教工业园区<br/>
       电话：13368131793
+      <div style="margin-top:8px">
+        <a class="pill-btn green" style="width:100%" href="tel:13368131793">一键拨打电话咨询</a>
+      </div>
     </div>
   </aside>
 
 <script>
-(function(){
-  const PAGES = [{"img": "spreads/s00.jpg", "title": "封面 · 重庆创航包装科技有限公司", "idx": 0}, {"img": "spreads/s01.jpg", "title": "01 公司简介", "idx": 1}, {"img": "spreads/s02.jpg", "title": "02 服务质量", "idx": 2}, {"img": "spreads/s03.jpg", "title": "03 设计理念", "idx": 3}, {"img": "spreads/s04.jpg", "title": "04 企业架构", "idx": 4}, {"img": "spreads/s05.jpg", "title": "05 包装箱性能检测装置", "idx": 5}, {"img": "spreads/s06.jpg", "title": "06 智能瓦楞纸板产线", "idx": 6}, {"img": "spreads/s07.jpg", "title": "07 纸箱智能制造车间", "idx": 7}, {"img": "spreads/s08.jpg", "title": "08 一总部 · 多基地", "idx": 8}, {"img": "spreads/s09.jpg", "title": "09 产品展示", "idx": 9}, {"img": "spreads/s10.jpg", "title": "10 合作伙伴", "idx": 10}, {"img": "spreads/s11.jpg", "title": "封底 · 联系我们", "idx": 11}];
-  const feed = document.getElementById("feed");
+(function() {
+  "use strict";
+  const PAGES = [{"code": "00", "title": "封面封底 · 重庆创航包装科技有限公司", "img": "a3/a3_00.jpg"}, {"code": "01", "title": "01 公司简介", "img": "a3/a3_01.jpg"}, {"code": "02", "title": "02 服务质量", "img": "a3/a3_02.jpg"}, {"code": "03", "title": "03 设计理念", "img": "a3/a3_03.jpg"}, {"code": "04", "title": "04 企业架构", "img": "a3/a3_04.jpg"}, {"code": "05", "title": "05 包装箱性能检测装置", "img": "a3/a3_05.jpg"}, {"code": "06", "title": "06 智能瓦楞纸板产线", "img": "a3/a3_06.jpg"}, {"code": "07", "title": "07 纸箱智能制造车间", "img": "a3/a3_07.jpg"}, {"code": "08", "title": "08 一总部 · 多基地", "img": "a3/a3_08.jpg"}, {"code": "09", "title": "09 产品展示", "img": "a3/a3_09.jpg"}, {"code": "10", "title": "10 合作伙伴", "img": "a3/a3_10.jpg"}];
+  const TOTAL = PAGES.length;
+  const A3_ASPECT = 420 / 297;
+
+  let mode = "scroll"; // "scroll" | "flip"
+  let cur = 0;
+
+  const scrollView = document.getElementById("scrollView");
+  const flipStage = document.getElementById("flipStage");
+  const sheetUnder = document.getElementById("sheetUnder");
+  const sheetTop = document.getElementById("sheetTop");
+  const imgUnder = document.getElementById("imgUnder");
+  const imgTop = document.getElementById("imgTop");
+  const sheetGlare = document.getElementById("sheetGlare");
+  const flipPageNum = document.getElementById("flipPageNum");
+  const flipPageTitle = document.getElementById("flipPageTitle");
+  const flipSlider = document.getElementById("flipSlider");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const tabScroll = document.getElementById("tabScroll");
+  const tabFlip = document.getElementById("tabFlip");
   const tocList = document.getElementById("tocList");
+
   const lb = document.getElementById("lightbox");
+  const lbScroll = document.getElementById("lbScroll");
   const lbImg = document.getElementById("lbImg");
   const lbTitle = document.getElementById("lbTitle");
 
+  // ==================== BUILD SCROLL CARDS & TOC ====================
   PAGES.forEach((p, idx) => {
-    const sec = document.createElement("section");
-    sec.className = "page-card" + (idx === 0 || idx === PAGES.length - 1 ? " cover-card" : "");
-    sec.id = "sec-" + idx;
+    const card = document.createElement("article");
+    card.className = "a3-card";
+    card.id = "page-" + idx;
 
+    const wrap = document.createElement("div");
+    wrap.className = "a3-img-wrap";
     const img = document.createElement("img");
     img.src = p.img;
     img.alt = p.title;
     img.decoding = "async";
     if (idx <= 1) img.setAttribute("fetchpriority", "high");
     else img.loading = "lazy";
-    img.addEventListener("click", () => {
-      lbImg.src = p.img;
-      lbImg.classList.remove("zoomed");
-      lbTitle.textContent = p.title + " · 点击图片放大";
-      lb.classList.add("open");
+    img.addEventListener("click", () => openLightbox(idx, "fit"));
+    wrap.appendChild(img);
+
+    const bar = document.createElement("div");
+    bar.className = "a3-bar";
+    bar.innerHTML =
+      '<div><strong>' + p.title + '</strong> <span style="margin-left:6px;opacity:.75">' + (idx + 1) + ' / ' + TOTAL + '</span></div>' +
+      '<div class="a3-quick-btns">' +
+        '<button class="mini-zoom-btn" data-side="left">看左页大图</button>' +
+        '<button class="mini-zoom-btn" data-side="right">看右页大图</button>' +
+      '</div>';
+    bar.querySelectorAll(".mini-zoom-btn").forEach((b) => {
+      b.addEventListener("click", () => openLightbox(idx, b.dataset.side));
     });
 
-    const tag = document.createElement("div");
-    tag.className = "page-tag";
-    tag.innerHTML = "<strong>" + p.title + "</strong><span class='zoom-hint'>" + (idx + 1) + " / " + PAGES.length + " · 点击放大</span>";
+    card.appendChild(wrap);
+    card.appendChild(bar);
+    scrollView.appendChild(card);
 
-    sec.appendChild(img);
-    sec.appendChild(tag);
-    feed.appendChild(sec);
-
-    const btn = document.createElement("button");
-    btn.className = "toc-btn";
-    btn.textContent = (idx + 1) + ". " + p.title;
-    btn.addEventListener("click", () => {
+    const tbtn = document.createElement("button");
+    tbtn.className = "toc-btn";
+    tbtn.textContent = (idx + 1) + ". " + p.title;
+    tbtn.addEventListener("click", () => {
       closeDrawer();
-      sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (mode === "scroll") {
+        card.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        setFlipPage(idx);
+      }
     });
-    tocList.appendChild(btn);
+    tocList.appendChild(tbtn);
   });
 
+  // ==================== SMART LIGHTBOX (ONE-TAP LEFT / RIGHT / FIT, NO CLUNKY PINCH!) ====================
+  function openLightbox(idx, focus) {
+    lbImg.src = PAGES[idx].img;
+    lbTitle.textContent = PAGES[idx].title;
+    lb.classList.add("open");
+    applyLightboxFocus(focus);
+  }
+  function applyLightboxFocus(focus) {
+    if (focus === "fit") {
+      lbImg.classList.remove("read-zoom");
+      lbScroll.classList.add("fit-center");
+      lbScroll.scrollLeft = 0;
+      lbScroll.scrollTop = 0;
+    } else {
+      lbImg.classList.add("read-zoom");
+      lbScroll.classList.remove("fit-center");
+      requestAnimationFrame(() => {
+        const maxL = Math.max(0, lbScroll.scrollWidth - lbScroll.clientWidth);
+        lbScroll.scrollLeft = focus === "right" ? maxL : 0;
+        lbScroll.scrollTop = 0;
+      });
+    }
+  }
+  document.getElementById("lbLeftBtn").addEventListener("click", () => applyLightboxFocus("left"));
+  document.getElementById("lbRightBtn").addEventListener("click", () => applyLightboxFocus("right"));
+  document.getElementById("lbFitBtn").addEventListener("click", () => applyLightboxFocus("fit"));
+  document.getElementById("lbCloseBtn").addEventListener("click", () => lb.classList.remove("open"));
   lbImg.addEventListener("click", () => {
-    lbImg.classList.toggle("zoomed");
+    if (lbImg.classList.contains("read-zoom")) applyLightboxFocus("fit");
+    else applyLightboxFocus("left");
   });
-  document.getElementById("lbClose").addEventListener("click", () => lb.classList.remove("open"));
-  lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("open"); });
 
+  // ==================== MODE 2: UNIFORM A3 RIGHT-EDGE TURN (ZERO CENTER SPINE!) ====================
+  function layoutDeck() {
+    if (mode !== "flip") return;
+    const rect = flipStage.getBoundingClientRect();
+    const availW = Math.max(260, rect.width - 24);
+    const availH = Math.max(190, rect.height - 24);
+    let w = availW;
+    let h = w / A3_ASPECT;
+    if (h > availH) {
+      h = availH;
+      w = h * A3_ASPECT;
+    }
+    document.documentElement.style.setProperty("--a3-w", Math.round(w) + "px");
+    document.documentElement.style.setProperty("--a3-h", Math.round(h) + "px");
+  }
+
+  function updateFlipUI() {
+    flipPageNum.textContent = "第 " + (cur + 1) + " / " + TOTAL + " 页";
+    flipPageTitle.textContent = PAGES[cur].title;
+    flipSlider.value = String(cur);
+    prevBtn.disabled = cur <= 0;
+    nextBtn.disabled = cur >= TOTAL - 1;
+    tocList.querySelectorAll(".toc-btn").forEach((b, i) => b.classList.toggle("active", i === cur));
+  }
+
+  function setFlipPage(idx) {
+    cur = Math.max(0, Math.min(TOTAL - 1, idx));
+    sheetTop.classList.remove("animating");
+    sheetTop.style.transform = "rotateY(0deg)";
+    sheetTop.style.opacity = "1";
+    sheetGlare.style.opacity = "0";
+    imgTop.src = PAGES[cur].img;
+    imgUnder.src = "";
+    updateFlipUI();
+  }
+
+  let flipping = false;
+  function animateTurn(targetIdx, dir) {
+    if (flipping || targetIdx < 0 || targetIdx >= TOTAL || targetIdx === cur) return;
+    flipping = true;
+    if (dir > 0) {
+      // Next: entire A3 sheet peels cleanly from the RIGHT edge around left hinge (ZERO middle fold!)
+      imgUnder.src = PAGES[targetIdx].img;
+      sheetTop.classList.add("animating");
+      sheetTop.style.transform = "rotateY(-108deg)";
+      sheetTop.style.opacity = "0.08";
+      sheetGlare.style.opacity = "0.72";
+      cur = targetIdx;
+      updateFlipUI();
+      setTimeout(() => {
+        setFlipPage(cur);
+        flipping = false;
+      }, 450);
+    } else {
+      // Prev: previous full A3 sheet swings smoothly back in from the left onto the right!
+      imgUnder.src = PAGES[cur].img;
+      cur = targetIdx;
+      imgTop.src = PAGES[cur].img;
+      sheetTop.classList.remove("animating");
+      sheetTop.style.transform = "rotateY(-108deg)";
+      sheetTop.style.opacity = "0.15";
+      sheetGlare.style.opacity = "0.65";
+      void sheetTop.offsetWidth;
+      sheetTop.classList.add("animating");
+      sheetTop.style.transform = "rotateY(0deg)";
+      sheetTop.style.opacity = "1";
+      sheetGlare.style.opacity = "0";
+      updateFlipUI();
+      setTimeout(() => {
+        imgUnder.src = "";
+        flipping = false;
+      }, 450);
+    }
+  }
+
+  // Real-time 1:1 finger drag from right edge in Flip mode
+  let dragId = null, startX = 0, startT = 0, dragDir = 0, dragP = 0;
+  flipStage.addEventListener("pointerdown", (e) => {
+    if (flipping || dragId !== null) return;
+    dragId = e.pointerId;
+    flipStage.setPointerCapture(e.pointerId);
+    startX = e.clientX;
+    startT = performance.now();
+    dragDir = 0;
+    dragP = 0;
+  });
+  flipStage.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== dragId) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) < 8) return;
+    if (dragDir === 0) {
+      if (dx < 0 && cur < TOTAL - 1) {
+        dragDir = 1;
+        imgUnder.src = PAGES[cur + 1].img;
+        sheetTop.classList.remove("animating");
+      } else if (dx > 0 && cur > 0) {
+        dragDir = -1;
+        imgUnder.src = PAGES[cur - 1].img;
+        sheetTop.classList.remove("animating");
+      } else return;
+    }
+    const span = Math.max(180, flipStage.clientWidth * 0.65);
+    if (dragDir === 1) {
+      dragP = Math.max(0, Math.min(1, -dx / span));
+      sheetTop.style.transform = "rotateY(" + (-102 * dragP).toFixed(2) + "deg)";
+      sheetTop.style.opacity = String(1 - dragP * 0.72);
+      sheetGlare.style.opacity = String(dragP * 0.7);
+    } else {
+      dragP = Math.max(0, Math.min(1, dx / span));
+      sheetTop.style.transform = "translateX(" + (dragP * 36).toFixed(1) + "px)";
+      sheetTop.style.opacity = String(1 - dragP * 0.35);
+    }
+  });
+  function endDrag(e) {
+    if (e.pointerId !== dragId) return;
+    dragId = null;
+    const dt = Math.max(1, performance.now() - startT);
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) < 10 && dt < 260) {
+      // Tap right side = next, left side = prev, center = zoom inspect!
+      const w = window.innerWidth;
+      if (e.clientX > w * 0.72) animateTurn(cur + 1, 1);
+      else if (e.clientX < w * 0.28) animateTurn(cur - 1, -1);
+      else openLightbox(cur, "fit");
+      return;
+    }
+    if (dragDir !== 0) {
+      const vel = Math.abs(dx) / dt;
+      if (dragP > 0.22 || (vel > 0.35 && dragP > 0.08)) {
+        animateTurn(cur + dragDir, dragDir);
+      } else {
+        sheetTop.classList.add("animating");
+        sheetTop.style.transform = "rotateY(0deg)";
+        sheetTop.style.opacity = "1";
+        sheetGlare.style.opacity = "0";
+        setTimeout(() => { imgUnder.src = ""; }, 450);
+      }
+    }
+  }
+  flipStage.addEventListener("pointerup", endDrag);
+  flipStage.addEventListener("pointercancel", endDrag);
+
+  prevBtn.addEventListener("click", () => animateTurn(cur - 1, -1));
+  nextBtn.addEventListener("click", () => animateTurn(cur + 1, 1));
+  flipSlider.addEventListener("input", () => setFlipPage(parseInt(flipSlider.value, 10)));
+
+  // Mode Switch
+  function setMode(m) {
+    mode = m;
+    document.body.classList.toggle("flip-mode-active", m === "flip");
+    tabScroll.classList.toggle("active", m === "scroll");
+    tabFlip.classList.toggle("active", m === "flip");
+    tabScroll.setAttribute("aria-selected", String(m === "scroll"));
+    tabFlip.setAttribute("aria-selected", String(m === "flip"));
+    if (m === "flip") {
+      layoutDeck();
+      setFlipPage(cur);
+    }
+  }
+  tabScroll.addEventListener("click", () => setMode("scroll"));
+  tabFlip.addEventListener("click", () => setMode("flip"));
+
+  // Drawer
   const drawer = document.getElementById("drawer");
   const backdrop = document.getElementById("backdrop");
   function openDrawer() { drawer.classList.add("open"); backdrop.classList.add("open"); }
@@ -276,6 +747,19 @@
   document.getElementById("tocBtn").addEventListener("click", openDrawer);
   document.getElementById("closeToc").addEventListener("click", closeDrawer);
   backdrop.addEventListener("click", closeDrawer);
+
+  window.addEventListener("keydown", (e) => {
+    if (lb.classList.contains("open")) {
+      if (e.key === "Escape") lb.classList.remove("open");
+      return;
+    }
+    if (mode === "flip") {
+      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); animateTurn(cur + 1, 1); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); animateTurn(cur - 1, -1); }
+    }
+  });
+  window.addEventListener("resize", layoutDeck);
+  window.addEventListener("orientationchange", () => setTimeout(layoutDeck, 120));
 })();
 </script>
 </body>
