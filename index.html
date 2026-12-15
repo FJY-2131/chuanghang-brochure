@@ -25,6 +25,8 @@
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    max-width: 100%;
+    overflow-x: hidden;
   }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -32,6 +34,8 @@
     background: radial-gradient(ellipse 90% 60% at 50% 0%, #153129 0%, #0b1412 65%, #070d0c 100%);
     min-height: 100vh;
     min-height: 100dvh;
+    max-width: 100%;
+    overflow-x: hidden;
   }
   body.flip-mode-active {
     height: 100vh;
@@ -122,10 +126,11 @@
   .pill-btn:active { transform: scale(0.95); background: rgba(127, 184, 70, 0.22); }
   .pill-btn.green { background: var(--brand); color: #091b12; border-color: transparent; }
 
-  @media (max-width: 460px) {
+  @media (max-width: 520px) {
     .bsub { display: none; }
+    .bname { font-size: 12.5px; }
     .mode-tab { padding: 0 7px; font-size: 11px; }
-    .pill-btn { padding: 0 8px; font-size: 11.5px; }
+    .pill-btn { padding: 0 8px; font-size: 11px; }
   }
 
   /* ==================== MODE 1: UNIFORM A3 VERTICAL SCROLL ==================== */
@@ -160,7 +165,7 @@
     object-fit: cover;
   }
   .a3-bar {
-    padding: 8px 12px;
+    padding: 8px 10px;
     background: #10211c;
     display: flex;
     align-items: center;
@@ -168,19 +173,28 @@
     gap: 8px;
     font-size: 12px;
     color: var(--dim);
+    min-width: 0;
+  }
+  .a3-bar-title {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .a3-bar strong { color: #eef7f1; font-weight: 600; }
   .a3-quick-btns {
-    display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+    display: flex; align-items: center; gap: 5px; flex-shrink: 0;
   }
   .mini-zoom-btn {
-    padding: 4px 9px;
+    padding: 4px 8px;
     border-radius: 6px;
     font-size: 11px;
     font-weight: 600;
     color: #b7ef7d;
     background: rgba(127, 184, 70, 0.14);
     border: 1px solid rgba(127, 184, 70, 0.35);
+    white-space: nowrap;
   }
   .mini-zoom-btn:active { background: rgba(127, 184, 70, 0.3); transform: scale(0.96); }
 
@@ -510,7 +524,7 @@
     img.src = p.img;
     img.alt = p.title;
     img.decoding = "async";
-    if (idx <= 1) img.setAttribute("fetchpriority", "high");
+    if (idx <= 2) img.setAttribute("fetchpriority", "high");
     else img.loading = "lazy";
     img.addEventListener("click", () => openLightbox(idx, "fit"));
     wrap.appendChild(img);
@@ -518,10 +532,10 @@
     const bar = document.createElement("div");
     bar.className = "a3-bar";
     bar.innerHTML =
-      '<div><strong>' + p.title + '</strong> <span style="margin-left:6px;opacity:.75">' + (idx + 1) + ' / ' + TOTAL + '</span></div>' +
+      '<div class="a3-bar-title"><strong>' + p.title + '</strong> <span style="margin-left:4px;opacity:.75">' + (idx + 1) + '/' + TOTAL + '</span></div>' +
       '<div class="a3-quick-btns">' +
-        '<button class="mini-zoom-btn" data-side="left">看左页大图</button>' +
-        '<button class="mini-zoom-btn" data-side="right">看右页大图</button>' +
+        '<button class="mini-zoom-btn" data-side="left">左大图</button>' +
+        '<button class="mini-zoom-btn" data-side="right">右大图</button>' +
       '</div>';
     bar.querySelectorAll(".mini-zoom-btn").forEach((b) => {
       b.addEventListener("click", () => openLightbox(idx, b.dataset.side));
