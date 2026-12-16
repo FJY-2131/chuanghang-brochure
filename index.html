@@ -124,19 +124,35 @@
   }
   .pill-btn:active { transform: scale(0.95); background: rgba(127, 184, 70, 0.24); }
   .pill-btn.green { background: var(--brand); color: #081911; border-color: transparent; }
+  .icon-btn {
+    width: 34px; height: 34px; padding: 0; border-radius: 9px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: #b7ef7d;
+    transition: transform 90ms ease-out, background 120ms, color 120ms;
+  }
+  .icon-btn.muted { color: rgba(235, 245, 240, 0.42); }
+  .icon-btn:active { transform: scale(0.94); background: rgba(127, 184, 70, 0.24); }
+  .icon-btn svg { width: 17px; height: 17px; display: block; }
 
   @media (hover: hover) and (pointer: fine) {
-    .pill-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .pill-btn:hover, .icon-btn:hover { background: rgba(255, 255, 255, 0.14); }
     .pill-btn.green:hover { background: #8ec953; }
     .nav-btn:hover { background: rgba(255, 255, 255, 0.14); }
     .toc-btn:hover { background: rgba(255, 255, 255, 0.09); }
   }
 
   @media (max-width: 520px) {
+    .topbar { gap: 6px; padding-left: calc(10px + env(safe-area-inset-left, 0px)); padding-right: calc(10px + env(safe-area-inset-right, 0px)); }
+    .brand { gap: 6px; }
+    .logo { width: 26px; height: 26px; font-size: 11px; }
     .bsub { display: none; }
-    .bname { font-size: 12.5px; }
-    .mode-tab { padding: 0 7px; font-size: 11px; }
-    .pill-btn { padding: 0 9px; font-size: 11.5px; }
+    .bname { font-size: 12px; }
+    .controls { gap: 5px; }
+    .mode-tab { height: 28px; padding: 0 7px; font-size: 11px; }
+    .pill-btn { height: 32px; padding: 0 8px; font-size: 11px; }
+    .icon-btn { width: 32px; height: 32px; }
   }
 
   /* ==================== IMAGE LOADING POLISH ==================== */
@@ -476,6 +492,10 @@
         <button class="mode-tab active" id="tabScroll" role="tab" aria-selected="true">一滑到底</button>
         <button class="mode-tab" id="tabFlip" role="tab" aria-selected="false">左右翻页</button>
       </div>
+      <button class="icon-btn" id="soundBtn" aria-label="翻书音效开关" aria-pressed="true" title="翻书音效：开">
+        <svg id="soundIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+        <svg id="soundIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+      </button>
       <button class="pill-btn" id="tocBtn">目录</button>
     </div>
   </header>
@@ -545,7 +565,7 @@
 <script>
 (function() {
   "use strict";
-  const PAGES = [{"code": "00", "title": "封面封底 · 重庆创航包装科技有限公司", "webp": "a3/a3_00.webp?v=10", "jpg": "a3/a3_00.jpg?v=10"}, {"code": "01", "title": "01 公司简介", "webp": "a3/a3_01.webp?v=10", "jpg": "a3/a3_01.jpg?v=10"}, {"code": "02", "title": "02 服务质量", "webp": "a3/a3_02.webp?v=10", "jpg": "a3/a3_02.jpg?v=10"}, {"code": "03", "title": "03 设计理念", "webp": "a3/a3_03.webp?v=10", "jpg": "a3/a3_03.jpg?v=10"}, {"code": "04", "title": "04 企业架构", "webp": "a3/a3_04.webp?v=10", "jpg": "a3/a3_04.jpg?v=10"}, {"code": "05", "title": "05 包装箱性能检测装置", "webp": "a3/a3_05.webp?v=10", "jpg": "a3/a3_05.jpg?v=10"}, {"code": "06", "title": "06 智能瓦楞纸板产线", "webp": "a3/a3_06.webp?v=10", "jpg": "a3/a3_06.jpg?v=10"}, {"code": "07", "title": "07 纸箱智能制造车间", "webp": "a3/a3_07.webp?v=10", "jpg": "a3/a3_07.jpg?v=10"}, {"code": "08", "title": "08 一总部 · 多基地", "webp": "a3/a3_08.webp?v=10", "jpg": "a3/a3_08.jpg?v=10"}, {"code": "09", "title": "09 产品展示", "webp": "a3/a3_09.webp?v=10", "jpg": "a3/a3_09.jpg?v=10"}, {"code": "10", "title": "10 合作伙伴", "webp": "a3/a3_10.webp?v=10", "jpg": "a3/a3_10.jpg?v=10"}];
+  const PAGES = [{"code": "00", "title": "封面封底 · 重庆创航包装科技有限公司", "webp": "a3/a3_00.webp?v=11", "jpg": "a3/a3_00.jpg?v=11"}, {"code": "01", "title": "01 公司简介", "webp": "a3/a3_01.webp?v=11", "jpg": "a3/a3_01.jpg?v=11"}, {"code": "02", "title": "02 服务质量", "webp": "a3/a3_02.webp?v=11", "jpg": "a3/a3_02.jpg?v=11"}, {"code": "03", "title": "03 设计理念", "webp": "a3/a3_03.webp?v=11", "jpg": "a3/a3_03.jpg?v=11"}, {"code": "04", "title": "04 企业架构", "webp": "a3/a3_04.webp?v=11", "jpg": "a3/a3_04.jpg?v=11"}, {"code": "05", "title": "05 包装箱性能检测装置", "webp": "a3/a3_05.webp?v=11", "jpg": "a3/a3_05.jpg?v=11"}, {"code": "06", "title": "06 智能瓦楞纸板产线", "webp": "a3/a3_06.webp?v=11", "jpg": "a3/a3_06.jpg?v=11"}, {"code": "07", "title": "07 纸箱智能制造车间", "webp": "a3/a3_07.webp?v=11", "jpg": "a3/a3_07.jpg?v=11"}, {"code": "08", "title": "08 一总部 · 多基地", "webp": "a3/a3_08.webp?v=11", "jpg": "a3/a3_08.jpg?v=11"}, {"code": "09", "title": "09 产品展示", "webp": "a3/a3_09.webp?v=11", "jpg": "a3/a3_09.jpg?v=11"}, {"code": "10", "title": "10 合作伙伴", "webp": "a3/a3_10.webp?v=11", "jpg": "a3/a3_10.jpg?v=11"}];
   const TOTAL = PAGES.length;
 
   let mode = "scroll"; // "scroll" | "flip"
@@ -566,6 +586,138 @@
   const lbScroll = document.getElementById("lbScroll");
   const lbImg = document.getElementById("lbImg");
   const lbTitle = document.getElementById("lbTitle");
+
+  // ==================== STUDIO-GRADE REALISTIC PAPER PAGE-TURN SOUND (ZERO LAG, WECHAT READY!) ====================
+  const soundBtn = document.getElementById("soundBtn");
+  const soundIconOn = document.getElementById("soundIconOn");
+  const soundIconOff = document.getElementById("soundIconOff");
+  let soundEnabled = true;
+  let audioCtx = null;
+  let noiseBuf = null;
+  let lastSoundAt = 0;
+
+  function ensureAudioReady() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) {
+      try {
+        audioCtx = new AC();
+        // Pre-generate 0.28s soft pink-weighted paper texture noise buffer ONCE in RAM (~45KB, zero lag)
+        const sr = audioCtx.sampleRate;
+        const len = Math.floor(sr * 0.28);
+        noiseBuf = audioCtx.createBuffer(1, len, sr);
+        const data = noiseBuf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.997 * b0 + w * 0.029;
+          b1 = 0.985 * b1 + w * 0.032;
+          b2 = 0.950 * b2 + w * 0.048;
+          data[i] = (b0 + b1 + b2 + w * 0.19) * 1.45;
+        }
+      } catch (e) {
+        return null;
+      }
+    }
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  // Unlock iOS / WeChat WKWebView WebAudio silently on the very first touch or click anywhere
+  function unlockAudioOnce() {
+    const ctx = ensureAudioReady();
+    if (ctx) {
+      try {
+        const s = ctx.createBufferSource();
+        s.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
+        s.connect(ctx.destination);
+        s.start(0);
+      } catch (e) {}
+    }
+    window.removeEventListener("touchstart", unlockAudioOnce, true);
+    window.removeEventListener("pointerdown", unlockAudioOnce, true);
+    window.removeEventListener("click", unlockAudioOnce, true);
+  }
+  window.addEventListener("touchstart", unlockAudioOnce, { capture: true, passive: true });
+  window.addEventListener("pointerdown", unlockAudioOnce, { capture: true, passive: true });
+  window.addEventListener("click", unlockAudioOnce, { capture: true, passive: true });
+
+  function playPageFlipSound(dir) {
+    if (!soundEnabled) return;
+    const nowMs = performance.now();
+    if (nowMs - lastSoundAt < 95) return; // Prevent audio stacking during rapid flicks
+    lastSoundAt = nowMs;
+
+    const ctx = ensureAudioReady();
+    if (!ctx || !noiseBuf) return;
+
+    const t = ctx.currentTime + 0.004;
+    const pitch = (dir < 0 ? 0.92 : 1.04) * (0.95 + Math.random() * 0.10);
+
+    // Master output with gentle ceiling so it always sounds warm & realistic
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.68, t);
+    master.connect(ctx.destination);
+
+    // Layer 1 (0..45ms): Crisp coated-paper edge lift ("tss")
+    const srcLift = ctx.createBufferSource();
+    srcLift.buffer = noiseBuf;
+    srcLift.playbackRate.setValueAtTime(1.25 * pitch, t);
+    const bpLift = ctx.createBiquadFilter();
+    bpLift.type = "bandpass";
+    bpLift.frequency.setValueAtTime(2800 * pitch, t);
+    bpLift.frequency.exponentialRampToValueAtTime(4600 * pitch, t + 0.04);
+    bpLift.Q.setValueAtTime(2.0, t);
+    const gLift = ctx.createGain();
+    gLift.gain.setValueAtTime(0.001, t);
+    gLift.gain.linearRampToValueAtTime(0.28, t + 0.010);
+    gLift.gain.exponentialRampToValueAtTime(0.001, t + 0.048);
+    srcLift.connect(bpLift); bpLift.connect(gLift); gLift.connect(master);
+    srcLift.start(t, 0, 0.055);
+
+    // Layer 2 (15..195ms): Authentic heavy-art-paper swoosh ("shhhwup")
+    const srcSwoosh = ctx.createBufferSource();
+    srcSwoosh.buffer = noiseBuf;
+    srcSwoosh.playbackRate.setValueAtTime(0.96 * pitch, t + 0.014);
+    const bpSwoosh = ctx.createBiquadFilter();
+    bpSwoosh.type = "bandpass";
+    bpSwoosh.frequency.setValueAtTime(950 * pitch, t + 0.014);
+    bpSwoosh.frequency.exponentialRampToValueAtTime(2500 * pitch, t + 0.088);
+    bpSwoosh.frequency.exponentialRampToValueAtTime(1050 * pitch, t + 0.185);
+    bpSwoosh.Q.setValueAtTime(1.35, t + 0.014);
+    const gSwoosh = ctx.createGain();
+    gSwoosh.gain.setValueAtTime(0.001, t + 0.014);
+    gSwoosh.gain.linearRampToValueAtTime(0.56, t + 0.068);
+    gSwoosh.gain.exponentialRampToValueAtTime(0.001, t + 0.195);
+    srcSwoosh.connect(bpSwoosh); bpSwoosh.connect(gSwoosh); gSwoosh.connect(master);
+    srcSwoosh.start(t + 0.014, 0.03, 0.20);
+
+    // Layer 3 (150..225ms): Soft paper landing settle ("phf")
+    const srcSettle = ctx.createBufferSource();
+    srcSettle.buffer = noiseBuf;
+    srcSettle.playbackRate.setValueAtTime(0.75 * pitch, t + 0.145);
+    const lpSettle = ctx.createBiquadFilter();
+    lpSettle.type = "lowpass";
+    lpSettle.frequency.setValueAtTime(520 * pitch, t + 0.145);
+    const gSettle = ctx.createGain();
+    gSettle.gain.setValueAtTime(0.001, t + 0.145);
+    gSettle.gain.linearRampToValueAtTime(0.24, t + 0.165);
+    gSettle.gain.exponentialRampToValueAtTime(0.001, t + 0.225);
+    srcSettle.connect(lpSettle); lpSettle.connect(gSettle); gSettle.connect(master);
+    srcSettle.start(t + 0.145, 0.08, 0.09);
+  }
+
+  soundBtn.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    soundBtn.classList.toggle("muted", !soundEnabled);
+    soundBtn.setAttribute("aria-pressed", String(soundEnabled));
+    soundBtn.title = soundEnabled ? "翻书音效：开" : "翻书音效：关";
+    soundIconOn.style.display = soundEnabled ? "block" : "none";
+    soundIconOff.style.display = soundEnabled ? "none" : "block";
+    if (soundEnabled) playPageFlipSound(1);
+  });
 
   // Helper: build WebP + JPEG fallback <picture> with instant loaded fade
   function createPicture(p, idx, eager) {
@@ -718,7 +870,8 @@
   else window.addEventListener("load", preloadAllSequential, { once: true });
 
   // ==================== NATIVE PAGER SYNC (INTERSECTION OBSERVER + SCROLL-END FALLBACK) ====================
-  function updatePagerUI(idx) {
+  function updatePagerUI(idx, withSound) {
+    const prev = cur;
     cur = Math.max(0, Math.min(TOTAL - 1, idx));
     flipPageNum.textContent = "第 " + (cur + 1) + " / " + TOTAL + " 页";
     flipPageTitle.textContent = PAGES[cur].title;
@@ -726,22 +879,35 @@
     nextBtn.disabled = cur >= TOTAL - 1;
     dots.forEach((d, i) => d.classList.toggle("active", i === cur));
     tocBtns.forEach((b, i) => b.classList.toggle("active", i === cur));
+    if (withSound && cur !== prev) {
+      playPageFlipSound(cur > prev ? 1 : -1);
+    }
   }
+
+  let programmaticTarget = -1;
+  let progTimer = 0;
 
   function goToSlide(idx, smooth) {
     const target = Math.max(0, Math.min(TOTAL - 1, idx));
     const w = snapTrack.clientWidth || window.innerWidth;
-    updatePagerUI(target);
+    programmaticTarget = target;
+    clearTimeout(progTimer);
+    progTimer = setTimeout(() => { programmaticTarget = -1; }, smooth ? 520 : 60);
+    updatePagerUI(target, smooth);
     snapTrack.scrollTo({
       left: target * w,
       behavior: smooth ? "smooth" : "auto"
     });
   }
 
+  // Cancel programmatic guard immediately if user grabs the track with their finger
+  snapTrack.addEventListener("touchstart", () => { programmaticTarget = -1; }, { passive: true });
+  snapTrack.addEventListener("pointerdown", () => { programmaticTarget = -1; }, { passive: true });
+
   // Lightweight IntersectionObserver updates page indicator cleanly when each snap slide centers
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
-      if (mode !== "flip") return;
+      if (mode !== "flip" || programmaticTarget !== -1) return;
       let bestIdx = -1, bestRatio = 0.55;
       for (const e of entries) {
         if (e.isIntersecting && e.intersectionRatio >= bestRatio) {
@@ -749,7 +915,7 @@
           bestIdx = parseInt(e.target.dataset.index, 10);
         }
       }
-      if (bestIdx >= 0 && bestIdx !== cur) updatePagerUI(bestIdx);
+      if (bestIdx >= 0 && bestIdx !== cur) updatePagerUI(bestIdx, true);
     }, { root: snapTrack, threshold: [0.55, 0.75, 0.9] });
     slides.forEach((s) => io.observe(s));
   }
@@ -761,8 +927,14 @@
     scrollSyncRaf = requestAnimationFrame(() => {
       scrollSyncRaf = 0;
       const w = snapTrack.clientWidth || 1;
+      if (programmaticTarget !== -1) {
+        if (Math.abs(snapTrack.scrollLeft - programmaticTarget * w) < 10) {
+          programmaticTarget = -1;
+        }
+        return;
+      }
       const idx = Math.round(snapTrack.scrollLeft / w);
-      if (idx !== cur) updatePagerUI(idx);
+      if (idx !== cur) updatePagerUI(idx, true);
     });
   }, { passive: true });
 
