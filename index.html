@@ -7,7 +7,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1c18" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="重庆创航包装科技有限公司 · 3D仿真电子画册" />
-<meta property="og:description" content="竖屏满屏单页 · 横屏高清全景 · 仿真翻书手感与翻页音效，微信扫码秒开" />
+<meta property="og:description" content="全程A3整页高清 · 横竖屏自适应 · 3D仿真翻书手感与翻书音效，微信扫码秒开" />
 <meta property="og:image" content="https://fjy-2131.github.io/chuanghang-brochure/share-cover.jpg" />
 <title>重庆创航包装科技有限公司 · 电子宣传画册</title>
 <style>
@@ -172,16 +172,38 @@
     min-height: 0;
     position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 12px 12px 8px;
+    gap: 14px;
+    padding: 12px 10px 8px;
     touch-action: none;
     overflow: hidden;
     perspective: 2100px;
     -webkit-perspective: 2100px;
   }
-  @media (max-height: 460px) and (orientation: landscape) {
-    .book-stage { padding: 5px 10px 4px; }
+  .portrait-quick {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    z-index: 15;
+  }
+  .portrait-quick .mini-btn {
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #c2f28e;
+    background: rgba(127, 184, 70, 0.14);
+    border: 1px solid rgba(127, 184, 70, 0.36);
+    white-space: nowrap;
+  }
+  .portrait-quick .mini-btn:active { background: rgba(127, 184, 70, 0.3); transform: scale(0.95); }
+  @media (orientation: landscape) {
+    .book-stage { padding: 5px 10px 4px; gap: 0; }
+    .portrait-quick { display: none; }
   }
 
   /* Physical printed brochure stack container (exact dynamic px dimensions set by layoutBook) */
@@ -593,16 +615,16 @@
     </div>
   </header>
 
-  <!-- DEFAULT MODE: AUTO PORTRAIT (22-PG FULLSCREEN A4) / LANDSCAPE (11-PG FULLSCREEN A3) 3D REALISTIC BOOK -->
+  <!-- DEFAULT MODE: FULL 11-PAGE UNIFORM A3 3D REALISTIC BOOK (AUTO PORTRAIT & FULLSCREEN LANDSCAPE!) -->
   <section class="book-view" id="bookView" aria-label="仿真翻书画册">
     <div class="book-stage" id="bookStage">
       <div class="book-frame" id="bookFrame">
-        <!-- Layer 1: Revealed page underneath -->
+        <!-- Layer 1: Revealed A3 spread underneath -->
         <div class="book-under">
           <div class="img-pool" id="underPool"></div>
           <div class="under-shadow" id="underShadow"></div>
         </div>
-        <!-- Layer 2: 3D Turning paper leaf -->
+        <!-- Layer 2: 3D Turning A3 paper leaf -->
         <div class="book-leaf" id="bookLeaf">
           <div class="leaf-face leaf-front">
             <div class="img-pool" id="topPool"></div>
@@ -612,7 +634,11 @@
           <div class="leaf-face leaf-back"></div>
         </div>
       </div>
-      <div class="turn-hint" id="turnHint">← 左右滑动仿真翻书 · 轻点中间可放大</div>
+      <div class="portrait-quick" id="portraitQuick">
+        <button class="mini-btn" id="quickLeftBtn">放大看左半页</button>
+        <button class="mini-btn" id="quickRightBtn">放大看右半页</button>
+      </div>
+      <div class="turn-hint" id="turnHint">← 左右滑动仿真翻书 · 横放手机自动横屏全屏</div>
     </div>
 
     <div class="book-dock">
@@ -620,8 +646,8 @@
       <div class="dock-row">
         <button class="nav-btn" id="prevBtn">上一页</button>
         <div class="pager-meta">
-          <div class="pager-num"><span id="pageNum">第 1 / 22 页</span><span class="ori-tag" id="oriTag">竖屏单页</span></div>
-          <div class="pager-title" id="pageTitle">封面 · 重庆创航包装科技有限公司</div>
+          <div class="pager-num"><span id="pageNum">第 1 / 11 页</span><span class="ori-tag" id="oriTag">竖屏 · A3整页</span></div>
+          <div class="pager-title" id="pageTitle">封面封底 · 重庆创航包装科技有限公司</div>
         </div>
         <button class="nav-btn" id="nextBtn">下一页</button>
       </div>
@@ -675,20 +701,10 @@
 <script>
 (function() {
   "use strict";
-  const SPREADS = [{"code": "00", "title": "封面封底 · 重庆创航包装科技有限公司", "webp": "a3/a3_00.webp?v=12", "jpg": "a3/a3_00.jpg?v=12"}, {"code": "01", "title": "01 公司简介", "webp": "a3/a3_01.webp?v=12", "jpg": "a3/a3_01.jpg?v=12"}, {"code": "02", "title": "02 服务质量", "webp": "a3/a3_02.webp?v=12", "jpg": "a3/a3_02.jpg?v=12"}, {"code": "03", "title": "03 设计理念", "webp": "a3/a3_03.webp?v=12", "jpg": "a3/a3_03.jpg?v=12"}, {"code": "04", "title": "04 企业架构", "webp": "a3/a3_04.webp?v=12", "jpg": "a3/a3_04.jpg?v=12"}, {"code": "05", "title": "05 包装箱性能检测装置", "webp": "a3/a3_05.webp?v=12", "jpg": "a3/a3_05.jpg?v=12"}, {"code": "06", "title": "06 智能瓦楞纸板产线", "webp": "a3/a3_06.webp?v=12", "jpg": "a3/a3_06.jpg?v=12"}, {"code": "07", "title": "07 纸箱智能制造车间", "webp": "a3/a3_07.webp?v=12", "jpg": "a3/a3_07.jpg?v=12"}, {"code": "08", "title": "08 一总部 · 多基地", "webp": "a3/a3_08.webp?v=12", "jpg": "a3/a3_08.jpg?v=12"}, {"code": "09", "title": "09 产品展示", "webp": "a3/a3_09.webp?v=12", "jpg": "a3/a3_09.jpg?v=12"}, {"code": "10", "title": "10 合作伙伴", "webp": "a3/a3_10.webp?v=12", "jpg": "a3/a3_10.jpg?v=12"}];
+  const SPREADS = [{"code": "00", "title": "封面封底 · 重庆创航包装科技有限公司", "webp": "a3/a3_00.webp?v=13", "jpg": "a3/a3_00.jpg?v=13"}, {"code": "01", "title": "01 公司简介", "webp": "a3/a3_01.webp?v=13", "jpg": "a3/a3_01.jpg?v=13"}, {"code": "02", "title": "02 服务质量", "webp": "a3/a3_02.webp?v=13", "jpg": "a3/a3_02.jpg?v=13"}, {"code": "03", "title": "03 设计理念", "webp": "a3/a3_03.webp?v=13", "jpg": "a3/a3_03.jpg?v=13"}, {"code": "04", "title": "04 企业架构", "webp": "a3/a3_04.webp?v=13", "jpg": "a3/a3_04.jpg?v=13"}, {"code": "05", "title": "05 包装箱性能检测装置", "webp": "a3/a3_05.webp?v=13", "jpg": "a3/a3_05.jpg?v=13"}, {"code": "06", "title": "06 智能瓦楞纸板产线", "webp": "a3/a3_06.webp?v=13", "jpg": "a3/a3_06.jpg?v=13"}, {"code": "07", "title": "07 纸箱智能制造车间", "webp": "a3/a3_07.webp?v=13", "jpg": "a3/a3_07.jpg?v=13"}, {"code": "08", "title": "08 一总部 · 多基地", "webp": "a3/a3_08.webp?v=13", "jpg": "a3/a3_08.jpg?v=13"}, {"code": "09", "title": "09 产品展示", "webp": "a3/a3_09.webp?v=13", "jpg": "a3/a3_09.jpg?v=13"}, {"code": "10", "title": "10 合作伙伴", "webp": "a3/a3_10.webp?v=13", "jpg": "a3/a3_10.jpg?v=13"}];
 
-  // Build 22 Portrait A4 Pages: Cover (spread 0 right) -> 01L, 01R .. 10L, 10R -> Back Cover (spread 0 left)
-  const PORTRAIT_PAGES = [
-    { spreadIdx: 0, crop: "crop-right", title: "封面 · 重庆创航包装科技有限公司" }
-  ];
-  for (let s = 1; s < SPREADS.length; s++) {
-    PORTRAIT_PAGES.push({ spreadIdx: s, crop: "crop-left",  title: SPREADS[s].title + "（左页）" });
-    PORTRAIT_PAGES.push({ spreadIdx: s, crop: "crop-right", title: SPREADS[s].title + "（右页）" });
-  }
-  PORTRAIT_PAGES.push({ spreadIdx: 0, crop: "crop-left", title: "封底 · 联系我们 13368131793" });
-
-  // Build 11 Landscape A3 Full Spreads
-  const LANDSCAPE_PAGES = SPREADS.map((sp, s) => ({
+  // ALWAYS 11 FULL UNIFORM A3 SPREADS (420x297) IN BOTH PORTRAIT & LANDSCAPE!
+  const A3_PAGES = SPREADS.map((sp, s) => ({
     spreadIdx: s,
     crop: "crop-full",
     title: sp.title
@@ -923,8 +939,7 @@
       if (appMode === "scroll") {
         scrollCards[sIdx].scrollIntoView({ behavior: "smooth", block: "start" });
       } else {
-        const destPage = isLandscape ? sIdx : (sIdx === 0 ? 0 : sIdx * 2 - 1);
-        flipTo(destPage, true);
+        flipTo(sIdx, true);
       }
     });
     tocList.appendChild(tb);
@@ -955,12 +970,12 @@
   if (document.readyState === "complete") preloadAllSpreads();
   else window.addEventListener("load", preloadAllSpreads, { once: true });
 
-  // ==================== AUTO PORTRAIT / LANDSCAPE STATE + SINGLE-FLOAT 3D BOOK ENGINE ====================
+  // ==================== AUTO PORTRAIT / LANDSCAPE FULL-A3 STATE + SINGLE-FLOAT 3D BOOK ENGINE ====================
   let appMode = "book"; // "book" | "scroll"
   let isLandscape = window.innerWidth > window.innerHeight;
-  let activePages = isLandscape ? LANDSCAPE_PAGES : PORTRAIT_PAGES;
-  let pos = 0.0;        // Continuous float in [0, activePages.length - 1]
-  let targetPos = 0;    // Integer destination page
+  const activePages = A3_PAGES;
+  let pos = 0.0;        // Continuous float in [0, 10]
+  let targetPos = 0;    // Integer destination A3 spread
   let rafId = 0;
   let lastFrameT = 0;
   let hintDismissed = false;
@@ -986,11 +1001,11 @@
   function layoutBook() {
     if (appMode !== "book") return;
     const rect = bookStage.getBoundingClientRect();
-    const padX = isLandscape ? 20 : 18;
-    const padY = (isLandscape && window.innerHeight < 480) ? 10 : 18;
-    const availW = Math.max(180, rect.width - padX);
-    const availH = Math.max(160, rect.height - padY);
-    const aspect = isLandscape ? (420 / 297) : (210 / 297);
+    const padX = isLandscape ? 16 : 16;
+    const padY = isLandscape ? 10 : 76; // Leave clean space for quick-zoom buttons in portrait
+    const availW = Math.max(220, rect.width - padX);
+    const availH = Math.max(150, rect.height - padY);
+    const aspect = 420 / 297; // ALWAYS true A3 420x297 proportion!
     let w = availW;
     let h = w / aspect;
     if (h > availH) {
@@ -1006,7 +1021,7 @@
     const clamped = Math.max(0, Math.min(total - 1, intIdx));
     const pg = activePages[clamped];
     pageNum.textContent = "第 " + (clamped + 1) + " / " + total + " 页";
-    oriTag.textContent = isLandscape ? "横屏跨页" : "竖屏单页";
+    oriTag.textContent = isLandscape ? "横屏 · A3全屏" : "竖屏 · A3整页";
     pageTitle.textContent = pg.title;
     progressFill.style.width = (((clamped + 1) / total) * 100).toFixed(1) + "%";
     prevBtn.disabled = clamped <= 0;
@@ -1099,31 +1114,11 @@
     }
   }
 
-  // ==================== AUTOMATIC PORTRAIT <-> LANDSCAPE ORIENTATION ADAPTATION ====================
+  // ==================== AUTOMATIC PORTRAIT <-> LANDSCAPE FULL-A3 ORIENTATION ADAPTATION ====================
   function syncOrientation(force) {
     const nextLand = window.innerWidth > window.innerHeight;
     if (nextLand !== isLandscape || force) {
-      // Map authoritative targetPos seamlessly between Portrait (22 A4) and Landscape (11 A3)!
-      const authIdx = Math.max(0, Math.min(activePages.length - 1, targetPos));
-      const curPageObj = activePages[authIdx];
-      const curSpread = curPageObj ? curPageObj.spreadIdx : 0;
-      const wasBackCover = !isLandscape && authIdx === PORTRAIT_PAGES.length - 1;
-
       isLandscape = nextLand;
-      activePages = isLandscape ? LANDSCAPE_PAGES : PORTRAIT_PAGES;
-
-      let mapped = 0;
-      if (isLandscape) {
-        mapped = curSpread;
-      } else {
-        if (curSpread === 0) mapped = wasBackCover ? (PORTRAIT_PAGES.length - 1) : 0;
-        else mapped = curSpread * 2 - 1;
-      }
-
-      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-      pos = mapped;
-      targetPos = mapped;
-      shownTopS = -1; shownUnderS = -1;
       layoutBook();
       renderBook(pos);
       updateBookHUD(targetPos);
@@ -1142,6 +1137,7 @@
   let isDragging = false;
 
   bookStage.addEventListener("pointerdown", (e) => {
+    if (e.target.closest && e.target.closest(".portrait-quick")) return;
     if (dragId !== null) return;
     // Catch mid-flight animation seamlessly!
     if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
@@ -1223,6 +1219,8 @@
 
   prevBtn.addEventListener("click", () => flipTo(targetPos - 1, true));
   nextBtn.addEventListener("click", () => flipTo(targetPos + 1, true));
+  document.getElementById("quickLeftBtn").addEventListener("click", () => openLightbox(targetPos, "left"));
+  document.getElementById("quickRightBtn").addEventListener("click", () => openLightbox(targetPos, "right"));
 
   // ==================== LIGHTBOX ZOOM ====================
   let lbDesiredFocus = "fit";
