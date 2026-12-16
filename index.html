@@ -3,22 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0d1e1a" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1e1a" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0c1c18" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1c18" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="重庆创航包装科技有限公司 · 电子宣传画册" />
-<meta property="og:description" content="诚信经营 顾客至上 · 全程统一A3高清整页画册，微信扫码秒开顺滑浏览" />
+<meta property="og:title" content="重庆创航包装科技有限公司 · 3D仿真电子画册" />
+<meta property="og:description" content="竖屏满屏单页 · 横屏高清全景 · 仿真翻书手感与翻页音效，微信扫码秒开" />
 <meta property="og:image" content="https://fjy-2131.github.io/chuanghang-brochure/share-cover.jpg" />
 <title>重庆创航包装科技有限公司 · 电子宣传画册</title>
 <style>
   :root {
-    --bg: #0b1613;
-    --surface: #0d1e1a;
-    --surface-bar: rgba(13, 30, 26, 0.96);
+    --bg: #091411;
+    --surface: rgba(12, 28, 24, 0.96);
     --brand: #7fb846;
     --border: rgba(255, 255, 255, 0.11);
     --text: #f3f7f5;
-    --dim: rgba(235, 245, 240, 0.7);
+    --dim: rgba(235, 245, 240, 0.72);
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,13 +31,13 @@
   body {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     color: var(--text);
-    background: linear-gradient(180deg, #132c25 0%, #0b1613 42%, #08100e 100%);
+    background: radial-gradient(ellipse 95% 75% at 50% 42%, #18362d 0%, #0b1613 68%, #060d0b 100%);
     min-height: 100vh;
     min-height: 100dvh;
     max-width: 100%;
     overflow-x: hidden;
   }
-  body.flip-mode-active {
+  body.book-mode {
     height: 100vh;
     height: 100dvh;
     overflow: hidden;
@@ -59,44 +58,44 @@
     text-decoration: none;
   }
 
-  /* ==================== TOP BAR (NO HEAVY BLUR -> ZERO ANDROID JANK) ==================== */
+  /* ==================== COMPACT TOP BAR ==================== */
   .topbar {
     position: sticky;
     top: 0;
     z-index: 200;
-    padding: calc(8px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) 8px calc(12px + env(safe-area-inset-left, 0px));
-    background: var(--surface-bar);
+    padding: calc(7px + env(safe-area-inset-top, 0px)) calc(10px + env(safe-area-inset-right, 0px)) 7px calc(10px + env(safe-area-inset-left, 0px));
+    background: var(--surface);
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
     flex-shrink: 0;
   }
   .brand {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     min-width: 0;
   }
   .logo {
-    width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0;
+    width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
     background: linear-gradient(135deg, #1b5947, #10352b);
-    border: 1px solid rgba(127, 184, 70, 0.5);
+    border: 1px solid rgba(127, 184, 70, 0.55);
     display: grid; place-items: center;
-    font-weight: 800; font-size: 12px; color: #9be15d;
+    font-weight: 800; font-size: 11px; color: #9be15d;
   }
-  .btext { min-width: 0; line-height: 1.25; }
+  .btext { min-width: 0; line-height: 1.22; }
   .bname {
-    font-size: 13.5px; font-weight: 600;
+    font-size: 13px; font-weight: 600;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .bsub {
-    font-size: 11px; color: var(--dim);
+    font-size: 10.5px; color: var(--dim);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .controls {
-    display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+    display: flex; align-items: center; gap: 5px; flex-shrink: 0;
   }
   .mode-switch {
     display: inline-flex;
@@ -106,7 +105,7 @@
     border: 1px solid var(--border);
   }
   .mode-tab {
-    height: 30px; padding: 0 9px; border-radius: 7px;
+    height: 28px; padding: 0 9px; border-radius: 7px;
     font-size: 11.5px; font-weight: 600; color: var(--dim);
     transition: background 140ms, color 140ms;
   }
@@ -115,8 +114,8 @@
     color: #081911;
   }
   .pill-btn {
-    height: 34px; padding: 0 11px; border-radius: 9px;
-    font-size: 12px; font-weight: 600;
+    height: 32px; padding: 0 10px; border-radius: 9px;
+    font-size: 11.5px; font-weight: 600;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid var(--border);
     display: inline-flex; align-items: center; justify-content: center; gap: 4px;
@@ -124,8 +123,9 @@
   }
   .pill-btn:active { transform: scale(0.95); background: rgba(127, 184, 70, 0.24); }
   .pill-btn.green { background: var(--brand); color: #081911; border-color: transparent; }
+
   .icon-btn {
-    width: 34px; height: 34px; padding: 0; border-radius: 9px;
+    width: 32px; height: 32px; padding: 0; border-radius: 9px;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid var(--border);
     display: inline-flex; align-items: center; justify-content: center;
@@ -134,236 +134,274 @@
   }
   .icon-btn.muted { color: rgba(235, 245, 240, 0.42); }
   .icon-btn:active { transform: scale(0.94); background: rgba(127, 184, 70, 0.24); }
-  .icon-btn svg { width: 17px; height: 17px; display: block; }
+  .icon-btn svg { width: 16px; height: 16px; display: block; }
 
   @media (hover: hover) and (pointer: fine) {
-    .pill-btn:hover, .icon-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .pill-btn:hover, .icon-btn:hover, .nav-btn:hover { background: rgba(255, 255, 255, 0.15); }
     .pill-btn.green:hover { background: #8ec953; }
-    .nav-btn:hover { background: rgba(255, 255, 255, 0.14); }
     .toc-btn:hover { background: rgba(255, 255, 255, 0.09); }
   }
-
   @media (max-width: 520px) {
-    .topbar { gap: 6px; padding-left: calc(10px + env(safe-area-inset-left, 0px)); padding-right: calc(10px + env(safe-area-inset-right, 0px)); }
-    .brand { gap: 6px; }
-    .logo { width: 26px; height: 26px; font-size: 11px; }
     .bsub { display: none; }
     .bname { font-size: 12px; }
-    .controls { gap: 5px; }
-    .mode-tab { height: 28px; padding: 0 7px; font-size: 11px; }
-    .pill-btn { height: 32px; padding: 0 8px; font-size: 11px; }
-    .icon-btn { width: 32px; height: 32px; }
+    .mode-tab { padding: 0 7px; font-size: 11px; }
+    .pill-btn { padding: 0 8px; font-size: 11px; }
+  }
+  /* Ultra-compact bar when phone is held horizontally (short height!) so brochure fills max area! */
+  @media (max-height: 460px) and (orientation: landscape) {
+    .topbar { padding-top: 4px; padding-bottom: 4px; }
+    .bsub { display: none; }
+    .logo { width: 22px; height: 22px; font-size: 10px; }
+    .mode-tab { height: 24px; font-size: 10.5px; }
+    .pill-btn { height: 26px; font-size: 10.5px; }
+    .icon-btn { width: 26px; height: 26px; }
   }
 
-  /* ==================== IMAGE LOADING POLISH ==================== */
-  .img-skeleton {
-    position: relative;
-    background: #172722;
-    overflow: hidden;
-  }
-  .img-skeleton picture,
-  .img-skeleton img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    -webkit-user-drag: none;
-  }
-  .img-skeleton img {
-    opacity: 0;
-    transition: opacity 220ms ease-out;
-  }
-  .img-skeleton img.loaded {
-    opacity: 1;
-  }
-
-  /* ==================== MODE 1: UNIFORM A3 VERTICAL SCROLL ==================== */
-  .scroll-view {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 12px 10px calc(82px + env(safe-area-inset-bottom, 0px));
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  body.flip-mode-active .scroll-view { display: none; }
-
-  .a3-card {
-    width: 100%;
-    background: #ffffff;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
-    contain: layout paint;
-  }
-  .a3-img-wrap {
-    width: 100%;
-    aspect-ratio: 420 / 297;
-  }
-  .a3-bar {
-    padding: 8px 10px;
-    background: #10211c;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 12px;
-    color: var(--dim);
-    min-width: 0;
-  }
-  .a3-bar-title {
-    flex: 1;
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .a3-bar strong { color: #eef7f1; font-weight: 600; }
-  .a3-quick-btns {
-    display: flex; align-items: center; gap: 6px; flex-shrink: 0;
-  }
-  .mini-zoom-btn {
-    height: 28px;
-    padding: 0 9px;
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: 600;
-    color: #b7ef7d;
-    background: rgba(127, 184, 70, 0.14);
-    border: 1px solid rgba(127, 184, 70, 0.35);
-    white-space: nowrap;
-  }
-  .mini-zoom-btn:active { background: rgba(127, 184, 70, 0.32); transform: scale(0.95); }
-
-  /* ==================== MODE 2: NATIVE SCROLL-SNAP UNIFORM A3 PAGER (ZERO SCRAMBLE, 120FPS!) ==================== */
-  .flip-view {
+  /* ==================== BOOK MODE (AUTO PORTRAIT 22-PG A4 / LANDSCAPE 11-PG A3!) ==================== */
+  .book-view {
     display: none;
     flex: 1;
     min-height: 0;
-    position: relative;
     flex-direction: column;
     overflow: hidden;
   }
-  body.flip-mode-active .flip-view { display: flex; }
+  body.book-mode .book-view { display: flex; }
 
-  .snap-track {
+  .book-stage {
     flex: 1;
     min-height: 0;
-    width: 100%;
+    position: relative;
     display: flex;
-    flex-direction: row;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 12px 8px;
+    touch-action: none;
+    overflow: hidden;
+    perspective: 2100px;
+    -webkit-perspective: 2100px;
   }
-  .snap-track::-webkit-scrollbar { display: none; }
+  @media (max-height: 460px) and (orientation: landscape) {
+    .book-stage { padding: 5px 10px 4px; }
+  }
 
-  .snap-slide {
-    flex: 0 0 100%;
+  /* Physical printed brochure stack container (exact dynamic px dimensions set by layoutBook) */
+  .book-frame {
+    position: relative;
+    width: 340px;
+    height: 480px;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    /* Subtle layered paper edges on the right side like a real printed book */
+    box-shadow:
+      2px 0 0 rgba(236, 241, 238, 0.92),
+      4px 0 0 rgba(206, 214, 210, 0.85),
+      6px 2px 14px rgba(0, 0, 0, 0.52),
+      0 18px 46px rgba(0, 0, 0, 0.62);
+    border-radius: 3px 6px 6px 3px;
+    background: #142620;
+  }
+
+  /* Underneath page (revealed as top leaf turns) */
+  .book-under {
+    position: absolute;
+    inset: 0;
+    border-radius: 3px 6px 6px 3px;
+    overflow: hidden;
+    background: #ffffff;
+    z-index: 1;
+  }
+  .under-shadow {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.28) 28%, rgba(0,0,0,0.06) 62%, rgba(0,0,0,0) 100%);
+    opacity: 0;
+    will-change: opacity;
+  }
+
+  /* Turning 3D Paper Leaf hinged on FAR LEFT EDGE */
+  .book-leaf {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    transform-origin: left center;
+    -webkit-transform-origin: left center;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .leaf-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 3px 6px 6px 3px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .leaf-front {
+    background: #ffffff;
+  }
+  /* Subtle left-spine ambient shading on front face */
+  .leaf-spine-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(0,0,0,0.16) 0%, rgba(0,0,0,0.04) 4.5%, rgba(0,0,0,0) 11%);
+  }
+  /* Realistic specular curved-paper sheen & turning-edge shadow while flipping */
+  .leaf-gloss {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(0,0,0,0.14) 0%,
+      rgba(255,255,255,0.26) 44%,
+      rgba(255,255,255,0.06) 66%,
+      rgba(0,0,0,0.28) 100%
+    );
+    opacity: 0;
+    will-change: opacity;
+  }
+  /* Back of coated paper visible cleanly once leaf passes 90° */
+  .leaf-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(90deg, #dce3df 0%, #f3f6f4 16%, #eef2f0 78%, #d7dfdb 100%);
+    border: 1px solid rgba(0,0,0,0.08);
+    box-shadow: inset 12px 0 24px rgba(0,0,0,0.12);
+  }
+
+  /* Pre-mounted GPU image pools (ZERO src mutations EVER -> ZERO flash, ZERO scramble!) */
+  .img-pool {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #152621;
+  }
+  .pool-item {
+    position: absolute;
+    inset: 0;
+    display: none;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .pool-item.active {
+    display: block;
+  }
+  .pool-item picture {
+    display: block;
     width: 100%;
     height: 100%;
-    scroll-snap-align: center;
-    scroll-snap-stop: always;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 10px 8px;
-    gap: 10px;
+    pointer-events: none;
   }
-  .slide-sheet {
-    width: min(100%, calc((100vh - 188px) * 420 / 297), 1080px);
-    width: min(100%, calc((100dvh - 188px) * 420 / 297), 1080px);
-    aspect-ratio: 420 / 297;
-    background: #ffffff;
-    border-radius: 6px;
-    overflow: hidden;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-    cursor: pointer;
+  .pool-item img {
+    display: block;
+    height: 100%;
+    pointer-events: none;
+    -webkit-user-drag: none;
   }
-  @media (max-height: 500px) {
-    .snap-slide { padding: 6px 10px 4px; gap: 6px; }
-    .slide-sheet {
-      width: min(100%, calc((100vh - 134px) * 420 / 297), 1080px);
-      width: min(100%, calc((100dvh - 134px) * 420 / 297), 1080px);
-    }
-    .slide-hint { display: none; }
-    .dots-row { display: none; }
+  /* Full A3 Landscape crop */
+  .pool-item.crop-full img {
+    width: 100%;
+    object-fit: cover;
+    transform: translateX(0);
   }
-  .slide-quick {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    flex-wrap: wrap;
+  /* Left A4 Portrait half (0%..50% of A3 spread) */
+  .pool-item.crop-left img {
+    width: 200%;
+    max-width: none;
+    object-fit: cover;
+    transform: translateX(0);
   }
-  .slide-hint {
-    font-size: 11.5px;
-    color: var(--dim);
-    text-align: center;
+  /* Right A4 Portrait half (50%..100% of A3 spread) */
+  .pool-item.crop-right img {
+    width: 200%;
+    max-width: none;
+    object-fit: cover;
+    transform: translateX(-50%);
   }
 
-  .flip-dock {
-    padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
-    background: var(--surface-bar);
+  /* Gentle first-time corner hint pill */
+  .turn-hint {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(8, 22, 18, 0.84);
+    border: 1px solid rgba(127, 184, 70, 0.45);
+    color: #dff5c7;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity 380ms ease;
+  }
+  .turn-hint.hidden { opacity: 0; }
+
+  /* ==================== BOTTOM BOOK DOCK ==================== */
+  .book-dock {
+    padding: 7px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
     border-top: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     flex-shrink: 0;
   }
-  .dots-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
+  @media (max-height: 460px) and (orientation: landscape) {
+    .book-dock { padding: 4px 12px calc(5px + env(safe-area-inset-bottom, 0px)); gap: 3px; }
+    .progress-bar-wrap { display: none; }
   }
-  .dot-btn {
-    width: 7px;
-    height: 7px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.25);
-    transition: width 180ms var(--ease), background 180ms;
-    position: relative;
-  }
-  .dot-btn::before {
-    content: "";
-    position: absolute;
-    inset: -10px -4px;
-  }
-  .dot-btn.active {
-    width: 22px;
-    background: var(--brand);
-  }
-  .flip-dock-inner {
+  .progress-bar-wrap {
     width: 100%;
-    max-width: 720px;
+    max-width: 640px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 5%;
+    border-radius: 999px;
+    background: var(--brand);
+    transition: width 220ms var(--ease);
+  }
+  .dock-row {
+    width: 100%;
+    max-width: 680px;
     display: flex;
     align-items: center;
     gap: 8px;
   }
   .nav-btn {
-    height: 38px;
+    height: 36px;
     padding: 0 13px;
     border-radius: 9px;
     background: rgba(255, 255, 255, 0.09);
     border: 1px solid var(--border);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     flex-shrink: 0;
     transition: transform 90ms ease-out, background 120ms;
   }
+  @media (max-height: 460px) and (orientation: landscape) {
+    .nav-btn { height: 28px; padding: 0 10px; font-size: 11.5px; }
+  }
   .nav-btn:disabled { opacity: 0.26; pointer-events: none; }
-  .nav-btn:active { transform: scale(0.95); background: rgba(127, 184, 70, 0.25); }
+  .nav-btn:active { transform: scale(0.95); background: rgba(127, 184, 70, 0.26); }
   .pager-meta {
     flex: 1;
     min-width: 0;
     text-align: center;
-    line-height: 1.3;
+    line-height: 1.28;
   }
   .pager-num {
     font-size: 13px;
@@ -378,16 +416,83 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  .ori-tag {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 600;
+    background: rgba(127, 184, 70, 0.2);
+    color: #bdf184;
+    vertical-align: 1px;
+  }
 
-  /* ==================== SMART READABLE LIGHTBOX ==================== */
+  /* ==================== SCROLL MODE (OPTIONAL LONG-SCROLL LIST) ==================== */
+  .scroll-view {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 10px calc(82px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  body.book-mode .scroll-view { display: none; }
+
+  .a3-card {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+    contain: layout paint;
+  }
+  .a3-img-wrap {
+    width: 100%;
+    aspect-ratio: 420 / 297;
+    background: #172722;
+    overflow: hidden;
+  }
+  .a3-img-wrap picture,
+  .a3-img-wrap img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .a3-bar {
+    padding: 8px 10px;
+    background: #10211c;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--dim);
+  }
+  .a3-bar-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .a3-bar strong { color: #eef7f1; }
+
+  .contact-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 180;
+    padding: 9px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  body.book-mode .contact-bar { display: none; }
+  .cinfo { font-size: 11.5px; color: var(--dim); line-height: 1.35; }
+  .cinfo strong { color: #fff; display: block; font-size: 13px; }
+
+  /* ==================== SMART LIGHTBOX ZOOM ==================== */
   .lightbox {
     position: fixed; inset: 0; z-index: 400;
-    background: rgba(6, 12, 10, 0.97);
+    background: rgba(5, 11, 9, 0.97);
     display: none; flex-direction: column;
   }
   .lightbox.open { display: flex; }
   .lb-bar {
-    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+    padding: calc(9px + env(safe-area-inset-top, 0px)) 12px 9px;
     border-bottom: 1px solid var(--border);
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     background: #0c1814;
@@ -427,18 +532,6 @@
     .lb-scroll img.read-zoom { width: 145%; }
   }
 
-  /* ==================== BOTTOM CONTACT BAR (SCROLL MODE) ==================== */
-  .contact-bar {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 180;
-    padding: 9px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-    background: var(--surface-bar);
-    border-top: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  }
-  body.flip-mode-active .contact-bar { display: none; }
-  .cinfo { font-size: 11.5px; color: var(--dim); line-height: 1.35; }
-  .cinfo strong { color: #fff; display: block; font-size: 13px; }
-
   /* ==================== TOC DRAWER ==================== */
   .backdrop {
     position: fixed; inset: 0; z-index: 300; background: rgba(0, 0, 0, 0.56);
@@ -455,27 +548,27 @@
   }
   .drawer.open { transform: translateX(0); }
   .drawer-hd {
-    padding: 14px 16px; border-bottom: 1px solid var(--border);
-    display: flex; justify-content: space-between; align-items: center; font-weight: 600;
+    padding: 13px 15px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 14px;
   }
   .drawer-list {
     flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 10px 12px;
     display: flex; flex-direction: column; gap: 6px;
   }
   .toc-btn {
-    text-align: left; padding: 12px 12px; border-radius: 9px;
+    text-align: left; padding: 11px 12px; border-radius: 9px;
     background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.06);
     font-size: 13px; color: #eff6f2;
   }
   .toc-btn.active { background: rgba(127, 184, 70, 0.18); border-color: rgba(127, 184, 70, 0.55); }
   .drawer-ft {
-    padding: 14px 16px; border-top: 1px solid var(--border);
+    padding: 13px 15px; border-top: 1px solid var(--border);
     font-size: 12px; color: var(--dim); line-height: 1.7;
     user-select: text; -webkit-user-select: text;
   }
 </style>
 </head>
-<body>
+<body class="book-mode">
   <img src="https://fjy-2131.github.io/chuanghang-brochure/share-cover.jpg" alt="重庆创航包装科技有限公司" style="position:fixed;left:-9999px;top:-9999px;width:300px;height:300px;opacity:0;pointer-events:none;" />
 
   <!-- TOP BAR -->
@@ -484,13 +577,13 @@
       <div class="logo">CH</div>
       <div class="btext">
         <div class="bname">重庆创航包装科技有限公司</div>
-        <div class="bsub">全程统一 A3 整页 · 共 11 页</div>
+        <div class="bsub" id="subLabel">横竖屏自动适配 · 仿真翻书</div>
       </div>
     </div>
     <div class="controls">
       <div class="mode-switch" role="tablist" aria-label="浏览模式">
-        <button class="mode-tab active" id="tabScroll" role="tab" aria-selected="true">一滑到底</button>
-        <button class="mode-tab" id="tabFlip" role="tab" aria-selected="false">左右翻页</button>
+        <button class="mode-tab active" id="tabBook" role="tab" aria-selected="true">翻书</button>
+        <button class="mode-tab" id="tabScroll" role="tab" aria-selected="false">长图</button>
       </div>
       <button class="icon-btn" id="soundBtn" aria-label="翻书音效开关" aria-pressed="true" title="翻书音效：开">
         <svg id="soundIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
@@ -500,26 +593,43 @@
     </div>
   </header>
 
-  <!-- MODE 1: UNIFORM A3 VERTICAL SCROLL (DEFAULT — INSTANT ONE-THUMB READ!) -->
-  <main class="scroll-view" id="scrollView"></main>
+  <!-- DEFAULT MODE: AUTO PORTRAIT (22-PG FULLSCREEN A4) / LANDSCAPE (11-PG FULLSCREEN A3) 3D REALISTIC BOOK -->
+  <section class="book-view" id="bookView" aria-label="仿真翻书画册">
+    <div class="book-stage" id="bookStage">
+      <div class="book-frame" id="bookFrame">
+        <!-- Layer 1: Revealed page underneath -->
+        <div class="book-under">
+          <div class="img-pool" id="underPool"></div>
+          <div class="under-shadow" id="underShadow"></div>
+        </div>
+        <!-- Layer 2: 3D Turning paper leaf -->
+        <div class="book-leaf" id="bookLeaf">
+          <div class="leaf-face leaf-front">
+            <div class="img-pool" id="topPool"></div>
+            <div class="leaf-spine-shade"></div>
+            <div class="leaf-gloss" id="leafGloss"></div>
+          </div>
+          <div class="leaf-face leaf-back"></div>
+        </div>
+      </div>
+      <div class="turn-hint" id="turnHint">← 左右滑动仿真翻书 · 轻点中间可放大</div>
+    </div>
 
-  <!-- MODE 2: NATIVE SCROLL-SNAP UNIFORM A3 HORIZONTAL PAGER (ZERO SCRAMBLE, 120FPS!) -->
-  <section class="flip-view" id="flipView" aria-label="左右翻页浏览">
-    <div class="snap-track" id="snapTrack"></div>
-    <div class="flip-dock">
-      <div class="dots-row" id="dotsRow" aria-label="页码导航"></div>
-      <div class="flip-dock-inner">
+    <div class="book-dock">
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+      <div class="dock-row">
         <button class="nav-btn" id="prevBtn">上一页</button>
         <div class="pager-meta">
-          <div class="pager-num" id="flipPageNum">第 1 / 11 页</div>
-          <div class="pager-title" id="flipPageTitle">封面封底 · 重庆创航包装科技有限公司</div>
+          <div class="pager-num"><span id="pageNum">第 1 / 22 页</span><span class="ori-tag" id="oriTag">竖屏单页</span></div>
+          <div class="pager-title" id="pageTitle">封面 · 重庆创航包装科技有限公司</div>
         </div>
         <button class="nav-btn" id="nextBtn">下一页</button>
       </div>
     </div>
   </section>
 
-  <!-- BOTTOM CONTACT BAR (SCROLL MODE) -->
+  <!-- OPTIONAL LONG-SCROLL MODE -->
+  <main class="scroll-view" id="scrollView"></main>
   <footer class="contact-bar">
     <div class="cinfo">
       <strong>重庆创航包装科技有限公司</strong>
@@ -528,19 +638,19 @@
     <a class="pill-btn green" href="tel:13368131793">一键拨号咨询</a>
   </footer>
 
-  <!-- SMART READABLE LIGHTBOX -->
+  <!-- SMART LIGHTBOX ZOOM -->
   <div class="lightbox" id="lightbox">
     <div class="lb-bar">
-      <span class="lb-title" id="lbTitle">放大阅读</span>
+      <span class="lb-title" id="lbTitle">高清放大</span>
       <div class="lb-actions">
-        <button class="pill-btn" id="lbLeftBtn">看左半页</button>
-        <button class="pill-btn" id="lbRightBtn">看右半页</button>
+        <button class="pill-btn" id="lbLeftBtn">左半页</button>
+        <button class="pill-btn" id="lbRightBtn">右半页</button>
         <button class="pill-btn" id="lbFitBtn">整页</button>
         <button class="pill-btn green" id="lbCloseBtn">关闭</button>
       </div>
     </div>
     <div class="lb-scroll fit-center" id="lbScroll">
-      <img id="lbImg" alt="放大预览" />
+      <img id="lbImg" alt="高清预览" />
     </div>
   </div>
 
@@ -548,7 +658,7 @@
   <div class="backdrop" id="backdrop"></div>
   <aside class="drawer" id="drawer">
     <div class="drawer-hd">
-      <span>画册目录（全程统一 A3 · 11 页）</span>
+      <span>画册目录</span>
       <button class="pill-btn" id="closeToc">关闭</button>
     </div>
     <div class="drawer-list" id="tocList"></div>
@@ -565,29 +675,26 @@
 <script>
 (function() {
   "use strict";
-  const PAGES = [{"code": "00", "title": "封面封底 · 重庆创航包装科技有限公司", "webp": "a3/a3_00.webp?v=11", "jpg": "a3/a3_00.jpg?v=11"}, {"code": "01", "title": "01 公司简介", "webp": "a3/a3_01.webp?v=11", "jpg": "a3/a3_01.jpg?v=11"}, {"code": "02", "title": "02 服务质量", "webp": "a3/a3_02.webp?v=11", "jpg": "a3/a3_02.jpg?v=11"}, {"code": "03", "title": "03 设计理念", "webp": "a3/a3_03.webp?v=11", "jpg": "a3/a3_03.jpg?v=11"}, {"code": "04", "title": "04 企业架构", "webp": "a3/a3_04.webp?v=11", "jpg": "a3/a3_04.jpg?v=11"}, {"code": "05", "title": "05 包装箱性能检测装置", "webp": "a3/a3_05.webp?v=11", "jpg": "a3/a3_05.jpg?v=11"}, {"code": "06", "title": "06 智能瓦楞纸板产线", "webp": "a3/a3_06.webp?v=11", "jpg": "a3/a3_06.jpg?v=11"}, {"code": "07", "title": "07 纸箱智能制造车间", "webp": "a3/a3_07.webp?v=11", "jpg": "a3/a3_07.jpg?v=11"}, {"code": "08", "title": "08 一总部 · 多基地", "webp": "a3/a3_08.webp?v=11", "jpg": "a3/a3_08.jpg?v=11"}, {"code": "09", "title": "09 产品展示", "webp": "a3/a3_09.webp?v=11", "jpg": "a3/a3_09.jpg?v=11"}, {"code": "10", "title": "10 合作伙伴", "webp": "a3/a3_10.webp?v=11", "jpg": "a3/a3_10.jpg?v=11"}];
-  const TOTAL = PAGES.length;
+  const SPREADS = [{"code": "00", "title": "封面封底 · 重庆创航包装科技有限公司", "webp": "a3/a3_00.webp?v=12", "jpg": "a3/a3_00.jpg?v=12"}, {"code": "01", "title": "01 公司简介", "webp": "a3/a3_01.webp?v=12", "jpg": "a3/a3_01.jpg?v=12"}, {"code": "02", "title": "02 服务质量", "webp": "a3/a3_02.webp?v=12", "jpg": "a3/a3_02.jpg?v=12"}, {"code": "03", "title": "03 设计理念", "webp": "a3/a3_03.webp?v=12", "jpg": "a3/a3_03.jpg?v=12"}, {"code": "04", "title": "04 企业架构", "webp": "a3/a3_04.webp?v=12", "jpg": "a3/a3_04.jpg?v=12"}, {"code": "05", "title": "05 包装箱性能检测装置", "webp": "a3/a3_05.webp?v=12", "jpg": "a3/a3_05.jpg?v=12"}, {"code": "06", "title": "06 智能瓦楞纸板产线", "webp": "a3/a3_06.webp?v=12", "jpg": "a3/a3_06.jpg?v=12"}, {"code": "07", "title": "07 纸箱智能制造车间", "webp": "a3/a3_07.webp?v=12", "jpg": "a3/a3_07.jpg?v=12"}, {"code": "08", "title": "08 一总部 · 多基地", "webp": "a3/a3_08.webp?v=12", "jpg": "a3/a3_08.jpg?v=12"}, {"code": "09", "title": "09 产品展示", "webp": "a3/a3_09.webp?v=12", "jpg": "a3/a3_09.jpg?v=12"}, {"code": "10", "title": "10 合作伙伴", "webp": "a3/a3_10.webp?v=12", "jpg": "a3/a3_10.jpg?v=12"}];
 
-  let mode = "scroll"; // "scroll" | "flip"
-  let cur = 0;
+  // Build 22 Portrait A4 Pages: Cover (spread 0 right) -> 01L, 01R .. 10L, 10R -> Back Cover (spread 0 left)
+  const PORTRAIT_PAGES = [
+    { spreadIdx: 0, crop: "crop-right", title: "封面 · 重庆创航包装科技有限公司" }
+  ];
+  for (let s = 1; s < SPREADS.length; s++) {
+    PORTRAIT_PAGES.push({ spreadIdx: s, crop: "crop-left",  title: SPREADS[s].title + "（左页）" });
+    PORTRAIT_PAGES.push({ spreadIdx: s, crop: "crop-right", title: SPREADS[s].title + "（右页）" });
+  }
+  PORTRAIT_PAGES.push({ spreadIdx: 0, crop: "crop-left", title: "封底 · 联系我们 13368131793" });
 
-  const scrollView = document.getElementById("scrollView");
-  const snapTrack = document.getElementById("snapTrack");
-  const dotsRow = document.getElementById("dotsRow");
-  const flipPageNum = document.getElementById("flipPageNum");
-  const flipPageTitle = document.getElementById("flipPageTitle");
-  const prevBtn = document.getElementById("prevBtn");
-  const nextBtn = document.getElementById("nextBtn");
-  const tabScroll = document.getElementById("tabScroll");
-  const tabFlip = document.getElementById("tabFlip");
-  const tocList = document.getElementById("tocList");
+  // Build 11 Landscape A3 Full Spreads
+  const LANDSCAPE_PAGES = SPREADS.map((sp, s) => ({
+    spreadIdx: s,
+    crop: "crop-full",
+    title: sp.title
+  }));
 
-  const lb = document.getElementById("lightbox");
-  const lbScroll = document.getElementById("lbScroll");
-  const lbImg = document.getElementById("lbImg");
-  const lbTitle = document.getElementById("lbTitle");
-
-  // ==================== STUDIO-GRADE REALISTIC PAPER PAGE-TURN SOUND (ZERO LAG, WECHAT READY!) ====================
+  // ==================== REALISTIC COATED-PAPER BOOK-TURN WEBAUDIO SYNTHESIZER ====================
   const soundBtn = document.getElementById("soundBtn");
   const soundIconOn = document.getElementById("soundIconOn");
   const soundIconOff = document.getElementById("soundIconOff");
@@ -602,30 +709,26 @@
     if (!audioCtx) {
       try {
         audioCtx = new AC();
-        // Pre-generate 0.28s soft pink-weighted paper texture noise buffer ONCE in RAM (~45KB, zero lag)
         const sr = audioCtx.sampleRate;
-        const len = Math.floor(sr * 0.28);
+        const len = Math.floor(sr * 0.34);
         noiseBuf = audioCtx.createBuffer(1, len, sr);
         const data = noiseBuf.getChannelData(0);
         let b0 = 0, b1 = 0, b2 = 0;
         for (let i = 0; i < len; i++) {
           const w = Math.random() * 2 - 1;
-          b0 = 0.997 * b0 + w * 0.029;
-          b1 = 0.985 * b1 + w * 0.032;
-          b2 = 0.950 * b2 + w * 0.048;
-          data[i] = (b0 + b1 + b2 + w * 0.19) * 1.45;
+          b0 = 0.997 * b0 + w * 0.030;
+          b1 = 0.985 * b1 + w * 0.034;
+          b2 = 0.945 * b2 + w * 0.052;
+          data[i] = (b0 + b1 + b2 + w * 0.21) * 1.55;
         }
       } catch (e) {
         return null;
       }
     }
-    if (audioCtx.state === "suspended") {
-      audioCtx.resume().catch(() => {});
-    }
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
     return audioCtx;
   }
 
-  // Unlock iOS / WeChat WKWebView WebAudio silently on the very first touch or click anywhere
   function unlockAudioOnce() {
     const ctx = ensureAudioReady();
     if (ctx) {
@@ -647,66 +750,65 @@
   function playPageFlipSound(dir) {
     if (!soundEnabled) return;
     const nowMs = performance.now();
-    if (nowMs - lastSoundAt < 95) return; // Prevent audio stacking during rapid flicks
+    if (nowMs - lastSoundAt < 100) return;
     lastSoundAt = nowMs;
 
     const ctx = ensureAudioReady();
     if (!ctx || !noiseBuf) return;
 
     const t = ctx.currentTime + 0.004;
-    const pitch = (dir < 0 ? 0.92 : 1.04) * (0.95 + Math.random() * 0.10);
+    const pitch = (dir < 0 ? 0.91 : 1.04) * (0.95 + Math.random() * 0.10);
 
-    // Master output with gentle ceiling so it always sounds warm & realistic
     const master = ctx.createGain();
-    master.gain.setValueAtTime(0.68, t);
+    master.gain.setValueAtTime(0.84, t);
     master.connect(ctx.destination);
 
-    // Layer 1 (0..45ms): Crisp coated-paper edge lift ("tss")
-    const srcLift = ctx.createBufferSource();
-    srcLift.buffer = noiseBuf;
-    srcLift.playbackRate.setValueAtTime(1.25 * pitch, t);
-    const bpLift = ctx.createBiquadFilter();
-    bpLift.type = "bandpass";
-    bpLift.frequency.setValueAtTime(2800 * pitch, t);
-    bpLift.frequency.exponentialRampToValueAtTime(4600 * pitch, t + 0.04);
-    bpLift.Q.setValueAtTime(2.0, t);
-    const gLift = ctx.createGain();
-    gLift.gain.setValueAtTime(0.001, t);
-    gLift.gain.linearRampToValueAtTime(0.28, t + 0.010);
-    gLift.gain.exponentialRampToValueAtTime(0.001, t + 0.048);
-    srcLift.connect(bpLift); bpLift.connect(gLift); gLift.connect(master);
-    srcLift.start(t, 0, 0.055);
+    // 1. Fingertip paper edge lift ("tss")
+    const s1 = ctx.createBufferSource();
+    s1.buffer = noiseBuf;
+    s1.playbackRate.setValueAtTime(1.28 * pitch, t);
+    const f1 = ctx.createBiquadFilter();
+    f1.type = "bandpass";
+    f1.frequency.setValueAtTime(2900 * pitch, t);
+    f1.frequency.exponentialRampToValueAtTime(4800 * pitch, t + 0.045);
+    f1.Q.setValueAtTime(1.9, t);
+    const g1 = ctx.createGain();
+    g1.gain.setValueAtTime(0.001, t);
+    g1.gain.linearRampToValueAtTime(0.32, t + 0.011);
+    g1.gain.exponentialRampToValueAtTime(0.001, t + 0.052);
+    s1.connect(f1); f1.connect(g1); g1.connect(master);
+    s1.start(t, 0, 0.06);
 
-    // Layer 2 (15..195ms): Authentic heavy-art-paper swoosh ("shhhwup")
-    const srcSwoosh = ctx.createBufferSource();
-    srcSwoosh.buffer = noiseBuf;
-    srcSwoosh.playbackRate.setValueAtTime(0.96 * pitch, t + 0.014);
-    const bpSwoosh = ctx.createBiquadFilter();
-    bpSwoosh.type = "bandpass";
-    bpSwoosh.frequency.setValueAtTime(950 * pitch, t + 0.014);
-    bpSwoosh.frequency.exponentialRampToValueAtTime(2500 * pitch, t + 0.088);
-    bpSwoosh.frequency.exponentialRampToValueAtTime(1050 * pitch, t + 0.185);
-    bpSwoosh.Q.setValueAtTime(1.35, t + 0.014);
-    const gSwoosh = ctx.createGain();
-    gSwoosh.gain.setValueAtTime(0.001, t + 0.014);
-    gSwoosh.gain.linearRampToValueAtTime(0.56, t + 0.068);
-    gSwoosh.gain.exponentialRampToValueAtTime(0.001, t + 0.195);
-    srcSwoosh.connect(bpSwoosh); bpSwoosh.connect(gSwoosh); gSwoosh.connect(master);
-    srcSwoosh.start(t + 0.014, 0.03, 0.20);
+    // 2. Silky thick-brochure paper swoosh ("shhhwup")
+    const s2 = ctx.createBufferSource();
+    s2.buffer = noiseBuf;
+    s2.playbackRate.setValueAtTime(0.94 * pitch, t + 0.016);
+    const f2 = ctx.createBiquadFilter();
+    f2.type = "bandpass";
+    f2.frequency.setValueAtTime(880 * pitch, t + 0.016);
+    f2.frequency.exponentialRampToValueAtTime(2450 * pitch, t + 0.105);
+    f2.frequency.exponentialRampToValueAtTime(980 * pitch, t + 0.235);
+    f2.Q.setValueAtTime(1.25, t + 0.016);
+    const g2 = ctx.createGain();
+    g2.gain.setValueAtTime(0.001, t + 0.016);
+    g2.gain.linearRampToValueAtTime(0.64, t + 0.082);
+    g2.gain.exponentialRampToValueAtTime(0.001, t + 0.245);
+    s2.connect(f2); f2.connect(g2); g2.connect(master);
+    s2.start(t + 0.016, 0.02, 0.25);
 
-    // Layer 3 (150..225ms): Soft paper landing settle ("phf")
-    const srcSettle = ctx.createBufferSource();
-    srcSettle.buffer = noiseBuf;
-    srcSettle.playbackRate.setValueAtTime(0.75 * pitch, t + 0.145);
-    const lpSettle = ctx.createBiquadFilter();
-    lpSettle.type = "lowpass";
-    lpSettle.frequency.setValueAtTime(520 * pitch, t + 0.145);
-    const gSettle = ctx.createGain();
-    gSettle.gain.setValueAtTime(0.001, t + 0.145);
-    gSettle.gain.linearRampToValueAtTime(0.24, t + 0.165);
-    gSettle.gain.exponentialRampToValueAtTime(0.001, t + 0.225);
-    srcSettle.connect(lpSettle); lpSettle.connect(gSettle); gSettle.connect(master);
-    srcSettle.start(t + 0.145, 0.08, 0.09);
+    // 3. Soft paper page settle ("phf")
+    const s3 = ctx.createBufferSource();
+    s3.buffer = noiseBuf;
+    s3.playbackRate.setValueAtTime(0.72 * pitch, t + 0.19);
+    const f3 = ctx.createBiquadFilter();
+    f3.type = "lowpass";
+    f3.frequency.setValueAtTime(480 * pitch, t + 0.19);
+    const g3 = ctx.createGain();
+    g3.gain.setValueAtTime(0.001, t + 0.19);
+    g3.gain.linearRampToValueAtTime(0.28, t + 0.212);
+    g3.gain.exponentialRampToValueAtTime(0.001, t + 0.285);
+    s3.connect(f3); f3.connect(g3); g3.connect(master);
+    s3.start(t + 0.19, 0.06, 0.11);
   }
 
   soundBtn.addEventListener("click", () => {
@@ -719,29 +821,31 @@
     if (soundEnabled) playPageFlipSound(1);
   });
 
-  // Helper: build WebP + JPEG fallback <picture> with instant loaded fade
-  function createPicture(p, idx, eager) {
-    const pic = document.createElement("picture");
-    if (p.webp && p.webp !== p.jpg) {
-      const src = document.createElement("source");
-      src.srcset = p.webp;
-      src.type = "image/webp";
-      pic.appendChild(src);
-    }
-    const img = document.createElement("img");
-    img.src = p.jpg;
-    img.alt = p.title;
-    img.decoding = "async";
-    img.loading = eager ? "eager" : "lazy";
-    if (idx === 0) img.setAttribute("fetchpriority", "high");
-    const markLoaded = () => img.classList.add("loaded");
-    if (img.complete && img.naturalWidth > 0) markLoaded();
-    else img.addEventListener("load", markLoaded, { once: true });
-    pic.appendChild(img);
-    return { pic, img };
-  }
+  // ==================== DOM & IMAGE POOL SETUP ====================
+  const bookStage = document.getElementById("bookStage");
+  const bookFrame = document.getElementById("bookFrame");
+  const bookLeaf = document.getElementById("bookLeaf");
+  const underPool = document.getElementById("underPool");
+  const topPool = document.getElementById("topPool");
+  const underShadow = document.getElementById("underShadow");
+  const leafGloss = document.getElementById("leafGloss");
+  const turnHint = document.getElementById("turnHint");
+  const progressFill = document.getElementById("progressFill");
+  const pageNum = document.getElementById("pageNum");
+  const oriTag = document.getElementById("oriTag");
+  const pageTitle = document.getElementById("pageTitle");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const tabBook = document.getElementById("tabBook");
+  const tabScroll = document.getElementById("tabScroll");
+  const scrollView = document.getElementById("scrollView");
+  const tocList = document.getElementById("tocList");
 
-  // Detect WebP support once for Lightbox & Preloader
+  const lb = document.getElementById("lightbox");
+  const lbScroll = document.getElementById("lbScroll");
+  const lbImg = document.getElementById("lbImg");
+  const lbTitle = document.getElementById("lbTitle");
+
   let useWebP = true;
   (function checkWebP() {
     const t = new Image();
@@ -749,210 +853,384 @@
     t.onerror = () => { useWebP = false; };
     t.src = "data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA";
   })();
-  function bestSrc(idx) {
-    const p = PAGES[idx];
-    return (useWebP && p.webp) ? p.webp : p.jpg;
+  function bestSpreadSrc(sIdx) {
+    const sp = SPREADS[sIdx];
+    return (useWebP && sp.webp) ? sp.webp : sp.jpg;
   }
 
-  // ==================== BUILD ALL 11 SCROLL CARDS + ALL 11 NATIVE SNAP SLIDES + DOTS + TOC ====================
-  const slides = [];
-  const dots = [];
-  const tocBtns = [];
-  const scrollCards = [];
+  function makePictureEl(sp, sIdx, eager) {
+    const pic = document.createElement("picture");
+    if (sp.webp && sp.webp !== sp.jpg) {
+      const src = document.createElement("source");
+      src.srcset = sp.webp;
+      src.type = "image/webp";
+      pic.appendChild(src);
+    }
+    const img = document.createElement("img");
+    img.src = sp.jpg;
+    img.alt = sp.title;
+    img.decoding = "async";
+    img.loading = eager ? "eager" : "lazy";
+    if (sIdx === 0) img.setAttribute("fetchpriority", "high");
+    pic.appendChild(img);
+    return pic;
+  }
 
-  PAGES.forEach((p, idx) => {
-    // 1. Scroll Mode Card
+  // Mount ALL 11 spread images ONCE in both pools -> ZERO src mutations EVER!
+  const underItems = [];
+  const topItems = [];
+  const scrollCards = [];
+  const tocBtns = [];
+
+  SPREADS.forEach((sp, sIdx) => {
+    const uDiv = document.createElement("div");
+    uDiv.className = "pool-item";
+    uDiv.appendChild(makePictureEl(sp, sIdx, sIdx <= 2));
+    underPool.appendChild(uDiv);
+    underItems.push(uDiv);
+
+    const tDiv = document.createElement("div");
+    tDiv.className = "pool-item";
+    tDiv.appendChild(makePictureEl(sp, sIdx, sIdx <= 2));
+    topPool.appendChild(tDiv);
+    topItems.push(tDiv);
+
+    // Build optional Long-Scroll mode card
     const card = document.createElement("article");
     card.className = "a3-card";
-    card.id = "page-" + idx;
-
+    card.id = "spread-" + sIdx;
     const wrap = document.createElement("div");
-    wrap.className = "a3-img-wrap img-skeleton";
-    const { pic: scPic, img: scImg } = createPicture(p, idx, idx <= 2);
-    scImg.addEventListener("click", () => openLightbox(idx, "fit"));
-    wrap.appendChild(scPic);
-
+    wrap.className = "a3-img-wrap";
+    wrap.appendChild(makePictureEl(sp, sIdx, sIdx <= 1));
+    wrap.addEventListener("click", () => openLightbox(sIdx, "fit"));
     const bar = document.createElement("div");
     bar.className = "a3-bar";
     bar.innerHTML =
-      '<div class="a3-bar-title"><strong>' + p.title + '</strong> <span style="margin-left:4px;opacity:.72">' + (idx + 1) + '/' + TOTAL + '</span></div>' +
-      '<div class="a3-quick-btns">' +
-        '<button class="mini-zoom-btn" data-side="left">左大图</button>' +
-        '<button class="mini-zoom-btn" data-side="right">右大图</button>' +
-      '</div>';
-    bar.querySelectorAll(".mini-zoom-btn").forEach((b) => {
-      b.addEventListener("click", () => openLightbox(idx, b.dataset.side));
-    });
-
+      '<div class="a3-bar-title"><strong>' + sp.title + '</strong> <span style="opacity:.7">(' + (sIdx + 1) + '/' + SPREADS.length + ')</span></div>' +
+      '<button class="pill-btn" style="height:26px;font-size:11px">放大看图</button>';
+    bar.querySelector("button").addEventListener("click", () => openLightbox(sIdx, "fit"));
     card.appendChild(wrap);
     card.appendChild(bar);
     scrollView.appendChild(card);
     scrollCards.push(card);
 
-    // 2. Native Scroll-Snap Slide (PERMANENT DOM NODE -> NEVER SWAPS SRC -> IMPOSSIBLE TO SCRAMBLE!)
-    const slide = document.createElement("div");
-    slide.className = "snap-slide";
-    slide.dataset.index = String(idx);
-
-    const sheet = document.createElement("div");
-    sheet.className = "slide-sheet img-skeleton";
-    const { pic: flPic } = createPicture(p, idx, idx <= 3);
-    sheet.appendChild(flPic);
-    sheet.addEventListener("click", () => openLightbox(idx, "fit"));
-
-    const quick = document.createElement("div");
-    quick.className = "slide-quick";
-    quick.innerHTML =
-      '<button class="mini-zoom-btn" data-side="left">放大看左半页</button>' +
-      '<button class="mini-zoom-btn" data-side="right">放大看右半页</button>';
-    quick.querySelectorAll(".mini-zoom-btn").forEach((b) => {
-      b.addEventListener("click", () => openLightbox(idx, b.dataset.side));
-    });
-
-    const hint = document.createElement("div");
-    hint.className = "slide-hint";
-    hint.textContent = idx === 0
-      ? "向左滑动翻下一页 · 点击图片可放大"
-      : (idx === TOTAL - 1 ? "已是最后一页 · 向右滑动返回上一页" : "左右滑动整页切换 · 点击图片可放大");
-
-    slide.appendChild(sheet);
-    slide.appendChild(quick);
-    slide.appendChild(hint);
-    snapTrack.appendChild(slide);
-    slides.push(slide);
-
-    // 3. Progress Dot
-    const dot = document.createElement("button");
-    dot.className = "dot-btn" + (idx === 0 ? " active" : "");
-    dot.setAttribute("aria-label", "第" + (idx + 1) + "页");
-    dot.addEventListener("click", () => goToSlide(idx, true));
-    dotsRow.appendChild(dot);
-    dots.push(dot);
-
-    // 4. TOC Button
-    const tbtn = document.createElement("button");
-    tbtn.className = "toc-btn" + (idx === 0 ? " active" : "");
-    tbtn.textContent = (idx + 1) + ". " + p.title;
-    tbtn.addEventListener("click", () => {
+    // TOC entry (11 clean chapters — works identically in both Portrait & Landscape!)
+    const tb = document.createElement("button");
+    tb.className = "toc-btn" + (sIdx === 0 ? " active" : "");
+    tb.textContent = (sIdx + 1) + ". " + sp.title;
+    tb.addEventListener("click", () => {
       closeDrawer();
-      if (mode === "scroll") {
-        scrollCards[idx].scrollIntoView({ behavior: "smooth", block: "start" });
+      if (appMode === "scroll") {
+        scrollCards[sIdx].scrollIntoView({ behavior: "smooth", block: "start" });
       } else {
-        goToSlide(idx, true);
+        const destPage = isLandscape ? sIdx : (sIdx === 0 ? 0 : sIdx * 2 - 1);
+        flipTo(destPage, true);
       }
     });
-    tocList.appendChild(tbtn);
-    tocBtns.push(tbtn);
+    tocList.appendChild(tb);
+    tocBtns.push(tb);
   });
 
-  // ==================== PRIORITY BACKGROUND PRELOAD + GPU DECODE (ZERO LAG!) ====================
-  // After Cover loads, silently preload & decode pages 1..10 one by one so switching/swiping is instant!
-  function preloadAllSequential() {
-    let i = 1;
-    function next() {
-      if (i >= TOTAL) return;
-      const idx = i++;
-      // Flip all lazy slide images to eager once preloader reaches them
-      const slideImg = slides[idx].querySelector("img");
-      if (slideImg) slideImg.loading = "eager";
+  // Sequential background preloader & GPU decode for zero lag on subsequent flips
+  function preloadAllSpreads() {
+    let s = 1;
+    function step() {
+      if (s >= SPREADS.length) return;
+      const idx = s++;
+      const uImg = underItems[idx].querySelector("img");
+      const tImg = topItems[idx].querySelector("img");
+      if (uImg) uImg.loading = "eager";
+      if (tImg) tImg.loading = "eager";
       const pre = new Image();
       pre.decoding = "async";
       pre.onload = () => {
-        if (typeof pre.decode === "function") pre.decode().catch(() => {}).finally(next);
-        else next();
+        if (typeof pre.decode === "function") pre.decode().catch(() => {}).finally(step);
+        else step();
       };
-      pre.onerror = next;
-      pre.src = bestSrc(idx);
+      pre.onerror = step;
+      pre.src = bestSpreadSrc(idx);
     }
-    setTimeout(next, 260);
+    setTimeout(step, 220);
   }
-  if (document.readyState === "complete") preloadAllSequential();
-  else window.addEventListener("load", preloadAllSequential, { once: true });
+  if (document.readyState === "complete") preloadAllSpreads();
+  else window.addEventListener("load", preloadAllSpreads, { once: true });
 
-  // ==================== NATIVE PAGER SYNC (INTERSECTION OBSERVER + SCROLL-END FALLBACK) ====================
-  function updatePagerUI(idx, withSound) {
-    const prev = cur;
-    cur = Math.max(0, Math.min(TOTAL - 1, idx));
-    flipPageNum.textContent = "第 " + (cur + 1) + " / " + TOTAL + " 页";
-    flipPageTitle.textContent = PAGES[cur].title;
-    prevBtn.disabled = cur <= 0;
-    nextBtn.disabled = cur >= TOTAL - 1;
-    dots.forEach((d, i) => d.classList.toggle("active", i === cur));
-    tocBtns.forEach((b, i) => b.classList.toggle("active", i === cur));
-    if (withSound && cur !== prev) {
-      playPageFlipSound(cur > prev ? 1 : -1);
+  // ==================== AUTO PORTRAIT / LANDSCAPE STATE + SINGLE-FLOAT 3D BOOK ENGINE ====================
+  let appMode = "book"; // "book" | "scroll"
+  let isLandscape = window.innerWidth > window.innerHeight;
+  let activePages = isLandscape ? LANDSCAPE_PAGES : PORTRAIT_PAGES;
+  let pos = 0.0;        // Continuous float in [0, activePages.length - 1]
+  let targetPos = 0;    // Integer destination page
+  let rafId = 0;
+  let lastFrameT = 0;
+  let hintDismissed = false;
+
+  // Currently shown DOM pool indices (avoid redundant class writes)
+  let shownTopS = -1, shownTopCrop = "";
+  let shownUnderS = -1, shownUnderCrop = "";
+
+  function showPoolSlot(items, prevS, prevCrop, nextPageObj) {
+    if (!nextPageObj) {
+      if (prevS >= 0) items[prevS].classList.remove("active");
+      return [-1, ""];
+    }
+    const s = nextPageObj.spreadIdx;
+    const c = nextPageObj.crop;
+    if (prevS === s && prevCrop === c) return [s, c];
+    if (prevS >= 0 && prevS !== s) items[prevS].classList.remove("active");
+    const el = items[s];
+    el.className = "pool-item active " + c;
+    return [s, c];
+  }
+
+  function layoutBook() {
+    if (appMode !== "book") return;
+    const rect = bookStage.getBoundingClientRect();
+    const padX = isLandscape ? 20 : 18;
+    const padY = (isLandscape && window.innerHeight < 480) ? 10 : 18;
+    const availW = Math.max(180, rect.width - padX);
+    const availH = Math.max(160, rect.height - padY);
+    const aspect = isLandscape ? (420 / 297) : (210 / 297);
+    let w = availW;
+    let h = w / aspect;
+    if (h > availH) {
+      h = availH;
+      w = h * aspect;
+    }
+    bookFrame.style.width = Math.round(w) + "px";
+    bookFrame.style.height = Math.round(h) + "px";
+  }
+
+  function updateBookHUD(intIdx) {
+    const total = activePages.length;
+    const clamped = Math.max(0, Math.min(total - 1, intIdx));
+    const pg = activePages[clamped];
+    pageNum.textContent = "第 " + (clamped + 1) + " / " + total + " 页";
+    oriTag.textContent = isLandscape ? "横屏跨页" : "竖屏单页";
+    pageTitle.textContent = pg.title;
+    progressFill.style.width = (((clamped + 1) / total) * 100).toFixed(1) + "%";
+    prevBtn.disabled = clamped <= 0;
+    nextBtn.disabled = clamped >= total - 1;
+    tocBtns.forEach((b, i) => b.classList.toggle("active", i === pg.spreadIdx));
+  }
+
+  // Pure deterministic renderer: ANY continuous `p` renders exact 3D page turn with ZERO scramble!
+  function renderBook(p) {
+    const maxP = activePages.length - 1;
+    const clamped = Math.max(0, Math.min(maxP, p));
+    const base = Math.min(maxP, Math.floor(clamped));
+    const t = clamped - base; // 0 = flat on base, 1 = fully turned to base+1
+
+    [shownTopS, shownTopCrop] = showPoolSlot(topItems, shownTopS, shownTopCrop, activePages[base]);
+    if (t > 0.0005 && base + 1 <= maxP) {
+      [shownUnderS, shownUnderCrop] = showPoolSlot(underItems, shownUnderS, shownUnderCrop, activePages[base + 1]);
+    } else {
+      [shownUnderS, shownUnderCrop] = showPoolSlot(underItems, shownUnderS, shownUnderCrop, null);
+    }
+
+    // 3D paper turn angle (0deg -> -174deg around left hinge)
+    const angle = -t * 174;
+    // Slight subtle lift scale at mid-turn adds tactile paper depth
+    bookLeaf.style.transform = t > 0.0005 ? ("rotateY(" + angle.toFixed(2) + "deg)") : "rotateY(0deg)";
+
+    // Curved paper specular highlight & shadow on turning leaf (peaks smoothly around mid-turn)
+    const midBell = Math.sin(t * Math.PI);
+    leafGloss.style.opacity = (midBell * 0.92).toFixed(3);
+
+    // Cast shadow on underneath page fades smoothly away as turning leaf opens
+    const underOp = t > 0.0005 ? Math.pow(1 - t, 0.72) * 0.85 : 0;
+    underShadow.style.opacity = underOp.toFixed(3);
+  }
+
+  function stepAnimation(now) {
+    if (!lastFrameT) lastFrameT = now;
+    const dt = Math.min(0.045, Math.max(0.004, (now - lastFrameT) / 1000));
+    lastFrameT = now;
+
+    const diff = targetPos - pos;
+    if (Math.abs(diff) <= 0.003) {
+      pos = targetPos;
+      renderBook(pos);
+      updateBookHUD(targetPos);
+      rafId = 0;
+      lastFrameT = 0;
+      return;
+    }
+
+    // Snappy, authentic ~350ms physical coated-paper book turn synced with paper swoosh audio
+    const factor = 1 - Math.exp(-13.5 * dt);
+    let step = diff * factor;
+    const minStep = 1.65 * dt;
+    if (Math.abs(step) < minStep) step = Math.sign(diff) * Math.min(Math.abs(diff), minStep);
+    pos += step;
+    renderBook(pos);
+    rafId = requestAnimationFrame(stepAnimation);
+  }
+
+  function dismissHint() {
+    if (!hintDismissed) {
+      hintDismissed = true;
+      turnHint.classList.add("hidden");
     }
   }
 
-  let programmaticTarget = -1;
-  let progTimer = 0;
+  function flipTo(destIdx, withSound) {
+    const maxP = activePages.length - 1;
+    const clamped = Math.max(0, Math.min(maxP, Math.round(destIdx)));
+    const curRound = Math.round(pos);
+    if (clamped === targetPos && Math.abs(pos - clamped) < 0.004) return;
 
-  function goToSlide(idx, smooth) {
-    const target = Math.max(0, Math.min(TOTAL - 1, idx));
-    const w = snapTrack.clientWidth || window.innerWidth;
-    programmaticTarget = target;
-    clearTimeout(progTimer);
-    progTimer = setTimeout(() => { programmaticTarget = -1; }, smooth ? 520 : 60);
-    updatePagerUI(target, smooth);
-    snapTrack.scrollTo({
-      left: target * w,
-      behavior: smooth ? "smooth" : "auto"
-    });
+    dismissHint();
+    const dir = clamped >= pos ? 1 : -1;
+
+    // For multi-page TOC jump (>1 page away), position right next to destination for ONE crisp book turn!
+    if (Math.abs(clamped - pos) > 1.05) {
+      pos = clamped > pos ? (clamped - 1) : (clamped + 1);
+    }
+
+    targetPos = clamped;
+    updateBookHUD(targetPos);
+    if (withSound && clamped !== curRound) {
+      playPageFlipSound(dir);
+    }
+    if (!rafId) {
+      lastFrameT = 0;
+      rafId = requestAnimationFrame(stepAnimation);
+    }
   }
 
-  // Cancel programmatic guard immediately if user grabs the track with their finger
-  snapTrack.addEventListener("touchstart", () => { programmaticTarget = -1; }, { passive: true });
-  snapTrack.addEventListener("pointerdown", () => { programmaticTarget = -1; }, { passive: true });
+  // ==================== AUTOMATIC PORTRAIT <-> LANDSCAPE ORIENTATION ADAPTATION ====================
+  function syncOrientation(force) {
+    const nextLand = window.innerWidth > window.innerHeight;
+    if (nextLand !== isLandscape || force) {
+      // Map authoritative targetPos seamlessly between Portrait (22 A4) and Landscape (11 A3)!
+      const authIdx = Math.max(0, Math.min(activePages.length - 1, targetPos));
+      const curPageObj = activePages[authIdx];
+      const curSpread = curPageObj ? curPageObj.spreadIdx : 0;
+      const wasBackCover = !isLandscape && authIdx === PORTRAIT_PAGES.length - 1;
 
-  // Lightweight IntersectionObserver updates page indicator cleanly when each snap slide centers
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      if (mode !== "flip" || programmaticTarget !== -1) return;
-      let bestIdx = -1, bestRatio = 0.55;
-      for (const e of entries) {
-        if (e.isIntersecting && e.intersectionRatio >= bestRatio) {
-          bestRatio = e.intersectionRatio;
-          bestIdx = parseInt(e.target.dataset.index, 10);
-        }
+      isLandscape = nextLand;
+      activePages = isLandscape ? LANDSCAPE_PAGES : PORTRAIT_PAGES;
+
+      let mapped = 0;
+      if (isLandscape) {
+        mapped = curSpread;
+      } else {
+        if (curSpread === 0) mapped = wasBackCover ? (PORTRAIT_PAGES.length - 1) : 0;
+        else mapped = curSpread * 2 - 1;
       }
-      if (bestIdx >= 0 && bestIdx !== cur) updatePagerUI(bestIdx, true);
-    }, { root: snapTrack, threshold: [0.55, 0.75, 0.9] });
-    slides.forEach((s) => io.observe(s));
+
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      pos = mapped;
+      targetPos = mapped;
+      shownTopS = -1; shownUnderS = -1;
+      layoutBook();
+      renderBook(pos);
+      updateBookHUD(targetPos);
+    } else {
+      layoutBook();
+    }
   }
 
-  // Debounced passive scroll fallback (ensures 100% accuracy on every WebView including older WeChat X5)
-  let scrollSyncRaf = 0;
-  snapTrack.addEventListener("scroll", () => {
-    if (mode !== "flip" || scrollSyncRaf) return;
-    scrollSyncRaf = requestAnimationFrame(() => {
-      scrollSyncRaf = 0;
-      const w = snapTrack.clientWidth || 1;
-      if (programmaticTarget !== -1) {
-        if (Math.abs(snapTrack.scrollLeft - programmaticTarget * w) < 10) {
-          programmaticTarget = -1;
-        }
-        return;
-      }
-      const idx = Math.round(snapTrack.scrollLeft / w);
-      if (idx !== cur) updatePagerUI(idx, true);
-    });
-  }, { passive: true });
+  window.addEventListener("resize", () => syncOrientation(false));
+  window.addEventListener("orientationchange", () => setTimeout(() => syncOrientation(false), 120));
 
-  prevBtn.addEventListener("click", () => goToSlide(cur - 1, true));
-  nextBtn.addEventListener("click", () => goToSlide(cur + 1, true));
+  // ==================== 1:1 INTERRUPTIBLE FINGER DRAG & EDGE TAP ====================
+  let dragId = null;
+  let dragStartX = 0, dragStartY = 0, dragStartT = 0;
+  let dragStartPos = 0, dragAnchorPage = 0;
+  let isDragging = false;
 
-  // Keep slide aligned cleanly on screen rotation / resize
-  window.addEventListener("resize", () => {
-    if (mode === "flip") goToSlide(cur, false);
+  bookStage.addEventListener("pointerdown", (e) => {
+    if (dragId !== null) return;
+    // Catch mid-flight animation seamlessly!
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    dragId = e.pointerId;
+    try { bookStage.setPointerCapture(e.pointerId); } catch (err) {}
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    dragStartT = performance.now();
+    dragStartPos = pos;
+    dragAnchorPage = Math.round(pos);
+    isDragging = false;
   });
 
-  // ==================== SMART LIGHTBOX (ONE-TAP LEFT / RIGHT / FIT) ====================
+  bookStage.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== dragId) return;
+    const dx = e.clientX - dragStartX;
+    if (!isDragging && Math.abs(dx) < 6) return;
+    isDragging = true;
+    dismissHint();
+
+    const maxP = activePages.length - 1;
+    const span = Math.max(160, bookFrame.clientWidth * 0.72);
+    let nextP = dragStartPos - dx / span;
+
+    // Gentle tactile rubber-band past first or last page (never breaks bounds!)
+    if (nextP < 0) nextP = 0;
+    if (nextP > maxP) nextP = maxP;
+
+    // Clamp single-gesture drag to at most +/- 1 page so user always turns 1 crisp page per swipe
+    const lo = Math.max(0, Math.floor(dragStartPos) - (dragStartPos === Math.floor(dragStartPos) ? 1 : 0));
+    const hi = Math.min(maxP, Math.ceil(dragStartPos) + (dragStartPos === Math.ceil(dragStartPos) ? 1 : 0));
+    pos = Math.max(lo, Math.min(hi, nextP));
+    renderBook(pos);
+  });
+
+  function finishDrag(e) {
+    if (e.pointerId !== dragId) return;
+    dragId = null;
+    const dt = Math.max(1, performance.now() - dragStartT);
+    const dx = e.clientX - dragStartX;
+    const maxP = activePages.length - 1;
+
+    if (!isDragging && Math.abs(dx) < 12 && dt < 280) {
+      // Clean Tap: Right 34% = Next, Left 34% = Prev, Center 32% = High-Res Zoom Lightbox!
+      const rect = bookStage.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / Math.max(1, rect.width);
+      if (relX > 0.66) flipTo(dragAnchorPage + 1, true);
+      else if (relX < 0.34) flipTo(dragAnchorPage - 1, true);
+      else {
+        const curPg = activePages[dragAnchorPage];
+        const focus = curPg.crop === "crop-left" ? "left" : (curPg.crop === "crop-right" ? "right" : "fit");
+        openLightbox(curPg.spreadIdx, focus);
+      }
+      return;
+    }
+
+    const vel = -dx / dt; // positive = fast swipe left (next page)
+    const delta = pos - dragStartPos;
+    let dest = dragAnchorPage;
+    if (delta > 0.18 || (vel > 0.32 && delta > 0.04)) {
+      dest = Math.min(maxP, dragAnchorPage + 1);
+    } else if (delta < -0.18 || (vel < -0.32 && delta < -0.04)) {
+      dest = Math.max(0, dragAnchorPage - 1);
+    } else {
+      dest = dragAnchorPage;
+    }
+
+    const turned = dest !== dragAnchorPage;
+    targetPos = dest;
+    updateBookHUD(targetPos);
+    if (turned) playPageFlipSound(dest > dragAnchorPage ? 1 : -1);
+    if (!rafId) {
+      lastFrameT = 0;
+      rafId = requestAnimationFrame(stepAnimation);
+    }
+  }
+  bookStage.addEventListener("pointerup", finishDrag);
+  bookStage.addEventListener("pointercancel", finishDrag);
+
+  prevBtn.addEventListener("click", () => flipTo(targetPos - 1, true));
+  nextBtn.addEventListener("click", () => flipTo(targetPos + 1, true));
+
+  // ==================== LIGHTBOX ZOOM ====================
   let lbDesiredFocus = "fit";
-  function openLightbox(idx, focus) {
+  function openLightbox(sIdx, focus) {
     lbDesiredFocus = focus || "fit";
-    lbTitle.textContent = PAGES[idx].title;
+    lbTitle.textContent = SPREADS[sIdx].title;
     lb.classList.add("open");
-    const src = bestSrc(idx);
+    const src = bestSpreadSrc(sIdx);
     if (lbImg.getAttribute("src") !== src) {
       lbImg.onload = () => applyLightboxFocus(lbDesiredFocus);
       lbImg.src = src;
@@ -988,42 +1266,24 @@
     else applyLightboxFocus("left");
   });
 
-  // Track visible page on actual user scroll so switching modes stays on the exact page you are reading!
-  let winScrollRaf = 0;
-  window.addEventListener("scroll", () => {
-    if (mode !== "scroll" || winScrollRaf) return;
-    winScrollRaf = requestAnimationFrame(() => {
-      winScrollRaf = 0;
-      if (window.scrollY < 24) {
-        if (cur !== 0) updatePagerUI(0);
-        return;
-      }
-      let best = cur, bestDist = Infinity;
-      const anchorY = 120;
-      for (let i = 0; i < scrollCards.length; i++) {
-        const d = Math.abs(scrollCards[i].getBoundingClientRect().top - anchorY);
-        if (d < bestDist) { bestDist = d; best = i; }
-      }
-      if (best !== cur) updatePagerUI(best);
-    });
-  }, { passive: true });
-
-  // ==================== MODE SWITCH ====================
+  // ==================== MODE SWITCH (翻书 / 长图) ====================
   function setMode(m) {
-    mode = m;
-    document.body.classList.toggle("flip-mode-active", m === "flip");
+    appMode = m;
+    document.body.classList.toggle("book-mode", m === "book");
+    tabBook.classList.toggle("active", m === "book");
     tabScroll.classList.toggle("active", m === "scroll");
-    tabFlip.classList.toggle("active", m === "flip");
+    tabBook.setAttribute("aria-selected", String(m === "book"));
     tabScroll.setAttribute("aria-selected", String(m === "scroll"));
-    tabFlip.setAttribute("aria-selected", String(m === "flip"));
-    if (m === "flip") {
-      requestAnimationFrame(() => goToSlide(cur, false));
-    } else if (scrollCards[cur]) {
-      requestAnimationFrame(() => scrollCards[cur].scrollIntoView({ behavior: "auto", block: "start" }));
+    if (m === "book") {
+      requestAnimationFrame(() => syncOrientation(false));
+    } else {
+      const curPg = activePages[Math.max(0, Math.min(activePages.length - 1, Math.round(pos)))];
+      const sc = scrollCards[curPg ? curPg.spreadIdx : 0];
+      if (sc) requestAnimationFrame(() => sc.scrollIntoView({ behavior: "auto", block: "start" }));
     }
   }
+  tabBook.addEventListener("click", () => setMode("book"));
   tabScroll.addEventListener("click", () => setMode("scroll"));
-  tabFlip.addEventListener("click", () => setMode("flip"));
 
   // ==================== TOC DRAWER ====================
   const drawer = document.getElementById("drawer");
@@ -1040,11 +1300,15 @@
       if (e.key === "Escape") lb.classList.remove("open");
       return;
     }
-    if (mode === "flip") {
-      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); goToSlide(cur + 1, true); }
-      else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); goToSlide(cur - 1, true); }
+    if (appMode === "book") {
+      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); flipTo(targetPos + 1, true); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); flipTo(targetPos - 1, true); }
     }
   });
+
+  // Initial mount
+  syncOrientation(true);
+  setTimeout(() => dismissHint(), 4200);
 })();
 </script>
 </body>
