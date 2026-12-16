@@ -6,8 +6,8 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0c1c18" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1c18" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="重庆创航包装科技有限公司 · 3D仿真翻书电子画册" />
-<meta property="og:description" content="合上A4封面 · 翻开A3全景 · 真实3D双面翻书与铜版纸翻书声，微信扫码秒开" />
+<meta property="og:title" content="重庆创航包装科技有限公司 · 3D仿真电子画册" />
+<meta property="og:description" content="A4封面封底 · 展开无中缝A3整页翻书 · 带翻书音效，微信扫码秒开" />
 <meta property="og:image" content="https://fjy-2131.github.io/chuanghang-brochure/share-cover.jpg" />
 <title>重庆创航包装科技有限公司 · 3D仿真电子画册</title>
 <style>
@@ -135,7 +135,7 @@
     .icon-btn { width: 26px; height: 26px; }
   }
 
-  /* ==================== REALISTIC 3D FOLDABLE BOOK (A4 CLOSED <-> A3 OPEN!) ==================== */
+  /* ==================== SEAMLESS BOOK STAGE (A4 COVER/BACK <-> SEAMLESS WHOLE A3!) ==================== */
   .book-view {
     display: none;
     flex: 1;
@@ -153,186 +153,139 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 14px;
-    padding: 12px 10px 8px;
+    padding: 12px 8px 10px;
     touch-action: none;
     overflow: hidden;
     perspective: 2200px;
     -webkit-perspective: 2200px;
   }
-  .portrait-quick {
+  @media (orientation: landscape) {
+    .book-stage { padding: 6px 12px 4px; }
+  }
+
+  /* In-place Zoom Wrapper: smoothly zooms Left/Right half in-place — tap anywhere ONCE to exit back! */
+  .zoom-wrap {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    z-index: 15;
-    transition: opacity 200ms ease;
-  }
-  .portrait-quick.hidden-closed {
-    opacity: 0;
-    pointer-events: none;
-  }
-  .portrait-quick .mini-btn {
-    height: 30px;
-    padding: 0 11px;
-    border-radius: 999px;
-    font-size: 11.5px;
-    font-weight: 600;
-    color: #c2f28e;
-    background: rgba(127, 184, 70, 0.14);
-    border: 1px solid rgba(127, 184, 70, 0.36);
-    white-space: nowrap;
-  }
-  .portrait-quick .mini-btn:active { background: rgba(127, 184, 70, 0.3); transform: scale(0.95); }
-  @media (orientation: landscape) {
-    .book-stage { padding: 6px 12px 4px; gap: 0; }
-    .portrait-quick { display: none; }
-  }
-
-  /* Book canvas = exact A3 size (W x H). Smoothly shifts -25% on A4 Front Cover, 0% on Open A3, +25% on A4 Back Cover! */
-  .book-canvas {
-    position: relative;
-    width: 360px;
-    height: 254px;
-    transform-style: preserve-3d;
-    -webkit-transform-style: preserve-3d;
+    transform-origin: center center;
+    transition: transform 280ms var(--ease);
     will-change: transform;
   }
+  .zoom-wrap.no-trans {
+    transition: none;
+  }
 
-  /* Static Left Half Page (x = 0..50%) */
-  .slot-left {
+  /* Whole Book Frame: smoothly morphs width/height between A4 Cover, Seamless A3, and A4 Back Cover!
+     ZERO center divider line, ZERO center shadow! */
+  .book-frame {
+    position: relative;
+    width: 276px;
+    height: 390px;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    border-radius: 3px 6px 6px 3px;
+    background: #142620;
+    box-shadow:
+      2px 0 0 rgba(234, 239, 236, 0.92),
+      4px 0 0 rgba(204, 212, 208, 0.84),
+      6px 4px 18px rgba(0, 0, 0, 0.52),
+      0 18px 48px rgba(0, 0, 0, 0.62);
+  }
+
+  /* Layer 1: Revealed seamless sheet underneath */
+  .book-under {
     position: absolute;
-    top: 0; left: 0; width: 50%; height: 100%;
-    border-radius: 5px 0 0 5px;
+    inset: 0;
+    border-radius: 3px 6px 6px 3px;
     overflow: hidden;
     background: #ffffff;
     z-index: 1;
-    box-shadow:
-      -2px 0 0 rgba(226, 232, 229, 0.9),
-      -4px 0 0 rgba(196, 204, 200, 0.8),
-      -8px 10px 28px rgba(0, 0, 0, 0.56);
   }
-  /* Static Right Half Page (x = 50%..100%) */
-  .slot-right {
+  .under-shadow {
     position: absolute;
-    top: 0; left: 50%; width: 50%; height: 100%;
-    border-radius: 0 5px 5px 0;
-    overflow: hidden;
-    background: #ffffff;
-    z-index: 1;
-    box-shadow:
-      2px 0 0 rgba(226, 232, 229, 0.9),
-      4px 0 0 rgba(196, 204, 200, 0.8),
-      8px 10px 28px rgba(0, 0, 0, 0.56);
-  }
-  .slot-hidden {
-    visibility: hidden;
+    inset: 0;
+    z-index: 5;
     pointer-events: none;
-  }
-
-  /* Subtle realistic book-binding gully shadow along the center spine (ONLY soft paper depth, NO ugly staple dots!) */
-  .spine-shade-left {
-    position: absolute; inset: 0; z-index: 4; pointer-events: none;
-    background: linear-gradient(270deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.06) 5%, rgba(0,0,0,0) 14%);
-  }
-  .spine-shade-right {
-    position: absolute; inset: 0; z-index: 4; pointer-events: none;
-    background: linear-gradient(90deg, rgba(0,0,0,0.20) 0%, rgba(0,0,0,0.05) 5%, rgba(0,0,0,0) 14%);
-  }
-  /* Dynamic shadow cast by the turning 3D leaf onto whichever side it hovers over */
-  .cast-shadow-left {
-    position: absolute; inset: 0; z-index: 5; pointer-events: none;
-    background: linear-gradient(270deg, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.20) 40%, rgba(0,0,0,0) 85%);
-    opacity: 0;
-    will-change: opacity;
-  }
-  .cast-shadow-right {
-    position: absolute; inset: 0; z-index: 5; pointer-events: none;
-    background: linear-gradient(90deg, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.20) 40%, rgba(0,0,0,0) 85%);
+    background: linear-gradient(90deg, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.22) 30%, rgba(0,0,0,0.04) 64%, rgba(0,0,0,0) 100%);
     opacity: 0;
     will-change: opacity;
   }
 
-  /* DOUBLE-SIDED 3D TURNING LEAF hinged EXACTLY on the center spine (x = 50%!) */
-  .turn-leaf {
+  /* Layer 2: Whole 3D Turning Sheet hinged on FAR LEFT EDGE (NEVER turns in the middle!) */
+  .book-leaf {
     position: absolute;
-    top: 0; left: 50%; width: 50%; height: 100%;
-    z-index: 10;
+    inset: 0;
+    z-index: 2;
     transform-origin: left center;
     -webkit-transform-origin: left center;
     transform-style: preserve-3d;
     -webkit-transform-style: preserve-3d;
     will-change: transform;
   }
-  .leaf-side {
+  .leaf-face {
     position: absolute;
     inset: 0;
+    border-radius: 3px 6px 6px 3px;
     overflow: hidden;
-    background: #ffffff;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
   }
   .leaf-front {
-    border-radius: 0 5px 5px 0;
+    background: #ffffff;
     transform: rotateY(0deg) translateZ(0.25px);
-    box-shadow:
-      2px 0 0 rgba(232, 237, 234, 0.92),
-      4px 0 0 rgba(202, 210, 206, 0.82),
-      8px 10px 26px rgba(0, 0, 0, 0.5);
   }
+  /* Subtle far-left binding edge shade ONLY (zero line in the middle of A3!) */
+  .leaf-left-edge-shade {
+    position: absolute; inset: 0; z-index: 4; pointer-events: none;
+    background: linear-gradient(90deg, rgba(0,0,0,0.14) 0%, rgba(0,0,0,0.03) 3%, rgba(0,0,0,0) 8%);
+  }
+  /* Specular curved-paper highlight moving across the whole sheet while turning */
+  .leaf-gloss {
+    position: absolute; inset: 0; z-index: 5; pointer-events: none;
+    background: linear-gradient(90deg, rgba(0,0,0,0.12) 0%, rgba(255,255,255,0.26) 44%, rgba(255,255,255,0.06) 66%, rgba(0,0,0,0.24) 100%);
+    opacity: 0;
+    will-change: opacity;
+  }
+  /* Clean ivory coated-paper back visible past 90° */
   .leaf-back {
-    border-radius: 5px 0 0 5px;
     transform: rotateY(180deg) translateZ(0.25px);
-    box-shadow:
-      -2px 0 0 rgba(232, 237, 234, 0.92),
-      -4px 0 0 rgba(202, 210, 206, 0.82),
-      -8px 10px 26px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(90deg, #dce3df 0%, #f4f7f5 18%, #eef2f0 80%, #d8e0dc 100%);
+    box-shadow: inset 10px 0 22px rgba(0,0,0,0.11);
   }
 
-  /* Specular curved-paper sheen on both sides of the turning leaf */
-  .leaf-gloss-front {
-    position: absolute; inset: 0; z-index: 6; pointer-events: none;
-    background: linear-gradient(90deg, rgba(0,0,0,0.20) 0%, rgba(255,255,255,0.28) 42%, rgba(255,255,255,0.06) 68%, rgba(0,0,0,0.22) 100%);
-    opacity: 0;
-    will-change: opacity;
-  }
-  .leaf-gloss-back {
-    position: absolute; inset: 0; z-index: 6; pointer-events: none;
-    background: linear-gradient(270deg, rgba(0,0,0,0.20) 0%, rgba(255,255,255,0.28) 42%, rgba(255,255,255,0.06) 68%, rgba(0,0,0,0.22) 100%);
-    opacity: 0;
-    will-change: opacity;
-  }
-
-  /* Pre-mounted GPU image pools (4 pools x 11 spreads -> ZERO src mutations EVER!) */
+  /* Pre-mounted GPU image pools (ZERO src mutations EVER!) */
   .img-pool { position: absolute; inset: 0; overflow: hidden; background: #14241e; }
   .pool-item { position: absolute; inset: 0; display: none; overflow: hidden; background: #ffffff; }
   .pool-item.active { display: block; }
   .pool-item picture { display: block; width: 100%; height: 100%; pointer-events: none; }
-  .pool-item img { display: block; height: 100%; width: 200%; max-width: none; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
-  .pool-item.half-left img  { transform: translateX(0); }
-  .pool-item.half-right img { transform: translateX(-50%); }
+  .pool-item img { display: block; height: 100%; pointer-events: none; -webkit-user-drag: none; }
+  .pool-item.crop-full img  { width: 100%; object-fit: cover; transform: translateX(0); }
+  .pool-item.crop-left img  { width: 200%; max-width: none; object-fit: cover; transform: translateX(0); }
+  .pool-item.crop-right img { width: 200%; max-width: none; object-fit: cover; transform: translateX(-50%); }
 
-  /* Gentle first-time hint */
-  .turn-hint {
+  /* Floating gentle pill hint (auto-hides, zero buttons to trap the customer) */
+  .stage-tip {
     position: absolute;
-    bottom: 12px;
+    bottom: 10px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 25;
-    padding: 6px 14px;
+    padding: 5px 13px;
     border-radius: 999px;
     background: rgba(8, 22, 18, 0.88);
-    border: 1px solid rgba(127, 184, 70, 0.48);
+    border: 1px solid rgba(127, 184, 70, 0.45);
     color: #dff5c7;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 500;
     white-space: nowrap;
     pointer-events: none;
-    transition: opacity 380ms ease;
+    transition: opacity 260ms ease;
   }
-  .turn-hint.hidden { opacity: 0; }
+  .stage-tip.hidden { opacity: 0; }
 
-  /* ==================== BOTTOM BOOK DOCK ==================== */
+  /* ==================== BOTTOM BOOK DOCK (ONLY 2 SIMPLE CONTROLS: FLIP + LEFT/RIGHT HALF!) ==================== */
   .book-dock {
     padding: 7px 12px calc(10px + env(safe-area-inset-bottom, 0px));
     background: var(--surface);
@@ -340,15 +293,44 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     flex-shrink: 0;
+    z-index: 40;
   }
   @media (max-height: 460px) and (orientation: landscape) {
     .book-dock { padding: 4px 12px calc(5px + env(safe-area-inset-bottom, 0px)); gap: 3px; }
-    .progress-bar-wrap { display: none; }
+    .progress-bar-wrap, .half-row { display: none !important; }
   }
+  .half-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 680px;
+  }
+  .half-row.hidden { display: none; }
+  .half-btn {
+    flex: 1;
+    max-width: 168px;
+    height: 32px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #c8f39a;
+    background: rgba(127, 184, 70, 0.13);
+    border: 1px solid rgba(127, 184, 70, 0.36);
+    transition: background 140ms, color 140ms, transform 90ms ease-out;
+  }
+  .half-btn:active { transform: scale(0.96); }
+  .half-btn.active {
+    background: var(--brand);
+    color: #071910;
+    border-color: transparent;
+  }
+
   .progress-bar-wrap {
-    width: 100%; max-width: 640px; height: 4px; border-radius: 999px;
+    width: 100%; max-width: 640px; height: 3.5px; border-radius: 999px;
     background: rgba(255, 255, 255, 0.14); overflow: hidden;
   }
   .progress-bar-fill {
@@ -378,7 +360,7 @@
     vertical-align: 1px;
   }
 
-  /* ==================== OPTIONAL LONG-SCROLL MODE ==================== */
+  /* ==================== OPTIONAL LONG-SCROLL MODE (NO POPUP TRAP!) ==================== */
   .scroll-view {
     max-width: 1120px; margin: 0 auto;
     padding: 12px 10px calc(82px + env(safe-area-inset-bottom, 0px));
@@ -408,31 +390,6 @@
   body.book-mode .contact-bar { display: none; }
   .cinfo { font-size: 11.5px; color: var(--dim); line-height: 1.35; }
   .cinfo strong { color: #fff; display: block; font-size: 13px; }
-
-  /* ==================== SMART LIGHTBOX ZOOM ==================== */
-  .lightbox {
-    position: fixed; inset: 0; z-index: 400;
-    background: rgba(5, 11, 9, 0.97);
-    display: none; flex-direction: column;
-  }
-  .lightbox.open { display: flex; }
-  .lb-bar {
-    padding: calc(9px + env(safe-area-inset-top, 0px)) 12px 9px;
-    border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    background: #0c1814; flex-shrink: 0;
-  }
-  .lb-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .lb-actions { display: flex; gap: 6px; flex-shrink: 0; }
-  .lb-scroll {
-    flex: 1; min-width: 0; min-height: 0; width: 100%;
-    overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
-    display: flex; align-items: center; justify-content: flex-start; padding: 10px;
-  }
-  .lb-scroll.fit-center { justify-content: center; }
-  .lb-scroll img { display: block; max-width: 100%; max-height: 100%; border-radius: 4px; background: #fff; }
-  .lb-scroll img.read-zoom { flex: 0 0 auto; max-width: none; max-height: none; width: 195vw; height: auto; }
-  @media (min-width: 760px) { .lb-scroll img.read-zoom { width: 145%; } }
 
   /* ==================== TOC DRAWER ==================== */
   .backdrop {
@@ -479,7 +436,7 @@
       <div class="logo">CH</div>
       <div class="btext">
         <div class="bname">重庆创航包装科技有限公司</div>
-        <div class="bsub">合上A4封面 · 展开A3全景 · 3D仿真翻书</div>
+        <div class="bsub">A4 封面封底 · 展开无中缝 A3 整页翻书</div>
       </div>
     </div>
     <div class="controls">
@@ -495,50 +452,41 @@
     </div>
   </header>
 
-  <!-- DEFAULT MODE: REALISTIC FOLDED-A4 <-> OPENED-A3 3D DOUBLE-SIDED BOOK -->
+  <!-- DEFAULT MODE: A4 COVER -> SEAMLESS WHOLE A3 (01..10, ZERO CENTER LINE!) -> A4 BACK COVER -->
   <section class="book-view" id="bookView" aria-label="3D仿真翻书画册">
     <div class="book-stage" id="bookStage">
-      <div class="book-canvas" id="bookCanvas">
-        <!-- Static Left Half Page -->
-        <div class="slot-left slot-hidden" id="slotLeft">
-          <div class="img-pool" id="poolLeft"></div>
-          <div class="spine-shade-left" id="spineShadeLeft"></div>
-          <div class="cast-shadow-left" id="castLeft"></div>
-        </div>
-        <!-- Static Right Half Page -->
-        <div class="slot-right slot-hidden" id="slotRight">
-          <div class="img-pool" id="poolRight"></div>
-          <div class="spine-shade-right" id="spineShadeRight"></div>
-          <div class="cast-shadow-right" id="castRight"></div>
-        </div>
-        <!-- Double-Sided 3D Turning Page Leaf hinged at Center Spine -->
-        <div class="turn-leaf" id="turnLeaf">
-          <div class="leaf-side leaf-front" id="leafFront">
-            <div class="img-pool" id="poolLeafFront"></div>
-            <div class="spine-shade-right" id="leafSpineFront"></div>
-            <div class="leaf-gloss-front" id="glossFront"></div>
+      <div class="zoom-wrap" id="zoomWrap">
+        <div class="book-frame" id="bookFrame">
+          <!-- Layer 1: Revealed seamless sheet underneath -->
+          <div class="book-under">
+            <div class="img-pool" id="underPool"></div>
+            <div class="under-shadow" id="underShadow"></div>
           </div>
-          <div class="leaf-side leaf-back" id="leafBack">
-            <div class="img-pool" id="poolLeafBack"></div>
-            <div class="spine-shade-left" id="leafSpineBack"></div>
-            <div class="leaf-gloss-back" id="glossBack"></div>
+          <!-- Layer 2: Whole 3D Turning Sheet hinged on FAR LEFT EDGE (NO middle fold!) -->
+          <div class="book-leaf" id="bookLeaf">
+            <div class="leaf-face leaf-front">
+              <div class="img-pool" id="topPool"></div>
+              <div class="leaf-left-edge-shade" id="edgeShade"></div>
+              <div class="leaf-gloss" id="leafGloss"></div>
+            </div>
+            <div class="leaf-face leaf-back"></div>
           </div>
         </div>
       </div>
-
-      <div class="portrait-quick hidden-closed" id="portraitQuick">
-        <button class="mini-btn" id="quickLeftBtn">放大看左半页</button>
-        <button class="mini-btn" id="quickRightBtn">放大看右半页</button>
-      </div>
-      <div class="turn-hint" id="turnHint">← 向左滑动翻开封面 · 展开高清 A3 画册</div>
+      <div class="stage-tip" id="stageTip">← 向左滑动翻开封面 · 展开无中缝 A3 画册</div>
     </div>
 
     <div class="book-dock">
+      <!-- Only 2 simple in-place zoom buttons on A3 spreads: tap page ONCE to exit back! -->
+      <div class="half-row hidden" id="halfRow">
+        <button class="half-btn" id="btnLeftHalf">看左半页</button>
+        <button class="half-btn" id="btnRightHalf">看右半页</button>
+      </div>
       <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
       <div class="dock-row">
         <button class="nav-btn" id="prevBtn">上一页</button>
         <div class="pager-meta">
-          <div class="pager-num"><span id="pageNum">封面</span><span class="state-tag" id="stateTag">合上 · A4</span></div>
+          <div class="pager-num"><span id="pageNum">封面</span><span class="state-tag" id="stateTag">A4 封面</span></div>
           <div class="pager-title" id="pageTitle">重庆创航包装科技有限公司</div>
         </div>
         <button class="nav-btn" id="nextBtn">翻开封面</button>
@@ -546,7 +494,7 @@
     </div>
   </section>
 
-  <!-- OPTIONAL LONG-SCROLL MODE -->
+  <!-- OPTIONAL LONG-SCROLL MODE (CLEAN, NO MODAL POPUP!) -->
   <main class="scroll-view" id="scrollView"></main>
   <footer class="contact-bar">
     <div class="cinfo">
@@ -555,22 +503,6 @@
     </div>
     <a class="pill-btn green" href="tel:13368131793">一键拨号咨询</a>
   </footer>
-
-  <!-- SMART LIGHTBOX ZOOM -->
-  <div class="lightbox" id="lightbox">
-    <div class="lb-bar">
-      <span class="lb-title" id="lbTitle">高清放大</span>
-      <div class="lb-actions">
-        <button class="pill-btn" id="lbLeftBtn">左半页</button>
-        <button class="pill-btn" id="lbRightBtn">右半页</button>
-        <button class="pill-btn" id="lbFitBtn">整页</button>
-        <button class="pill-btn green" id="lbCloseBtn">关闭</button>
-      </div>
-    </div>
-    <div class="lb-scroll fit-center" id="lbScroll">
-      <img id="lbImg" alt="高清预览" />
-    </div>
-  </div>
 
   <!-- TOC DRAWER -->
   <div class="backdrop" id="backdrop"></div>
@@ -593,27 +525,27 @@
 <script>
 (function() {
   "use strict";
-  const SPREADS = [{"code": "00", "title": "封面 · 封底", "webp": "a3/a3_00.webp?v=14", "jpg": "a3/a3_00.jpg?v=14"}, {"code": "01", "title": "01 公司简介", "webp": "a3/a3_01.webp?v=14", "jpg": "a3/a3_01.jpg?v=14"}, {"code": "02", "title": "02 服务质量", "webp": "a3/a3_02.webp?v=14", "jpg": "a3/a3_02.jpg?v=14"}, {"code": "03", "title": "03 设计理念", "webp": "a3/a3_03.webp?v=14", "jpg": "a3/a3_03.jpg?v=14"}, {"code": "04", "title": "04 企业架构", "webp": "a3/a3_04.webp?v=14", "jpg": "a3/a3_04.jpg?v=14"}, {"code": "05", "title": "05 包装箱性能检测装置", "webp": "a3/a3_05.webp?v=14", "jpg": "a3/a3_05.jpg?v=14"}, {"code": "06", "title": "06 智能瓦楞纸板产线", "webp": "a3/a3_06.webp?v=14", "jpg": "a3/a3_06.jpg?v=14"}, {"code": "07", "title": "07 纸箱智能制造车间", "webp": "a3/a3_07.webp?v=14", "jpg": "a3/a3_07.jpg?v=14"}, {"code": "08", "title": "08 一总部 · 多基地", "webp": "a3/a3_08.webp?v=14", "jpg": "a3/a3_08.jpg?v=14"}, {"code": "09", "title": "09 产品展示", "webp": "a3/a3_09.webp?v=14", "jpg": "a3/a3_09.jpg?v=14"}, {"code": "10", "title": "10 合作伙伴", "webp": "a3/a3_10.webp?v=14", "jpg": "a3/a3_10.jpg?v=14"}];
-  // Book States:
-  //   0      = Folded A4 Front Cover (Spread 0 Right)
-  //   1..10  = Opened A3 Spreads (Spread 1..10 Full)
-  //   11     = Folded A4 Back Cover (Spread 0 Left)
-  const MAX_STATE = 11;
+  const SPREADS = [{"code": "00", "title": "封面 · 封底", "webp": "a3/a3_00.webp?v=15", "jpg": "a3/a3_00.jpg?v=15"}, {"code": "01", "title": "01 公司简介", "webp": "a3/a3_01.webp?v=15", "jpg": "a3/a3_01.jpg?v=15"}, {"code": "02", "title": "02 服务质量", "webp": "a3/a3_02.webp?v=15", "jpg": "a3/a3_02.jpg?v=15"}, {"code": "03", "title": "03 设计理念", "webp": "a3/a3_03.webp?v=15", "jpg": "a3/a3_03.jpg?v=15"}, {"code": "04", "title": "04 企业架构", "webp": "a3/a3_04.webp?v=15", "jpg": "a3/a3_04.jpg?v=15"}, {"code": "05", "title": "05 包装箱性能检测装置", "webp": "a3/a3_05.webp?v=15", "jpg": "a3/a3_05.jpg?v=15"}, {"code": "06", "title": "06 智能瓦楞纸板产线", "webp": "a3/a3_06.webp?v=15", "jpg": "a3/a3_06.jpg?v=15"}, {"code": "07", "title": "07 纸箱智能制造车间", "webp": "a3/a3_07.webp?v=15", "jpg": "a3/a3_07.jpg?v=15"}, {"code": "08", "title": "08 一总部 · 多基地", "webp": "a3/a3_08.webp?v=15", "jpg": "a3/a3_08.jpg?v=15"}, {"code": "09", "title": "09 产品展示", "webp": "a3/a3_09.webp?v=15", "jpg": "a3/a3_09.jpg?v=15"}, {"code": "10", "title": "10 合作伙伴", "webp": "a3/a3_10.webp?v=15", "jpg": "a3/a3_10.jpg?v=15"}];
 
-  const STATE_META = [
-    { num: "封面",       tag: "合上 · A4", title: "重庆创航包装科技有限公司", spreadIdx: 0 },
-    { num: "01 / 10",    tag: "展开 · A3", title: "01 公司简介",              spreadIdx: 1 },
-    { num: "02 / 10",    tag: "展开 · A3", title: "02 服务质量",              spreadIdx: 2 },
-    { num: "03 / 10",    tag: "展开 · A3", title: "03 设计理念",              spreadIdx: 3 },
-    { num: "04 / 10",    tag: "展开 · A3", title: "04 企业架构",              spreadIdx: 4 },
-    { num: "05 / 10",    tag: "展开 · A3", title: "05 包装箱性能检测装置",    spreadIdx: 5 },
-    { num: "06 / 10",    tag: "展开 · A3", title: "06 智能瓦楞纸板产线",      spreadIdx: 6 },
-    { num: "07 / 10",    tag: "展开 · A3", title: "07 纸箱智能制造车间",      spreadIdx: 7 },
-    { num: "08 / 10",    tag: "展开 · A3", title: "08 一总部 · 多基地",       spreadIdx: 8 },
-    { num: "09 / 10",    tag: "展开 · A3", title: "09 产品展示",              spreadIdx: 9 },
-    { num: "10 / 10",    tag: "展开 · A3", title: "10 合作伙伴",              spreadIdx: 10 },
-    { num: "封底",       tag: "合上 · A4", title: "联系我们 · 13368131793",   spreadIdx: 0 },
+  // 12 Book States:
+  //   0      = A4 Front Cover (Spread 0 Right half)
+  //   1..10  = Seamless Whole A3 Spreads (Spread 1..10 Full — ZERO center line!)
+  //   11     = A4 Back Cover (Spread 0 Left half)
+  const BOOK_PAGES = [
+    { spreadIdx: 0, crop: "crop-right", isA4: true,  num: "封面",    tag: "A4 封面", title: "重庆创航包装科技有限公司" },
+    { spreadIdx: 1, crop: "crop-full",  isA4: false, num: "01 / 10", tag: "整页 A3", title: "01 公司简介" },
+    { spreadIdx: 2, crop: "crop-full",  isA4: false, num: "02 / 10", tag: "整页 A3", title: "02 服务质量" },
+    { spreadIdx: 3, crop: "crop-full",  isA4: false, num: "03 / 10", tag: "整页 A3", title: "03 设计理念" },
+    { spreadIdx: 4, crop: "crop-full",  isA4: false, num: "04 / 10", tag: "整页 A3", title: "04 企业架构" },
+    { spreadIdx: 5, crop: "crop-full",  isA4: false, num: "05 / 10", tag: "整页 A3", title: "05 包装箱性能检测装置" },
+    { spreadIdx: 6, crop: "crop-full",  isA4: false, num: "06 / 10", tag: "整页 A3", title: "06 智能瓦楞纸板产线" },
+    { spreadIdx: 7, crop: "crop-full",  isA4: false, num: "07 / 10", tag: "整页 A3", title: "07 纸箱智能制造车间" },
+    { spreadIdx: 8, crop: "crop-full",  isA4: false, num: "08 / 10", tag: "整页 A3", title: "08 一总部 · 多基地" },
+    { spreadIdx: 9, crop: "crop-full",  isA4: false, num: "09 / 10", tag: "整页 A3", title: "09 产品展示" },
+    { spreadIdx: 10,crop: "crop-full",  isA4: false, num: "10 / 10", tag: "整页 A3", title: "10 合作伙伴" },
+    { spreadIdx: 0, crop: "crop-left",  isA4: true,  num: "封底",    tag: "A4 封底", title: "联系我们 · 13368131793" },
   ];
+  const MAX_STATE = BOOK_PAGES.length - 1; // 11
 
   // ==================== REALISTIC COATED-PAPER BOOK-TURN SOUND ====================
   const soundBtn = document.getElementById("soundBtn");
@@ -647,7 +579,6 @@
     if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
     return audioCtx;
   }
-
   function unlockAudioOnce() {
     const ctx = ensureAudioReady();
     if (ctx) {
@@ -671,19 +602,16 @@
     const nowMs = performance.now();
     if (nowMs - lastSoundAt < 100) return;
     lastSoundAt = nowMs;
-
     const ctx = ensureAudioReady();
     if (!ctx || !noiseBuf) return;
 
     const t = ctx.currentTime + 0.004;
-    // Hardcover/cover flip sounds slightly deeper & weightier than inner glossy pages!
-    const pitch = (isCover ? 0.84 : (dir < 0 ? 0.92 : 1.04)) * (0.95 + Math.random() * 0.10);
-
+    const pitch = (isCover ? 0.85 : (dir < 0 ? 0.92 : 1.04)) * (0.95 + Math.random() * 0.10);
     const master = ctx.createGain();
     master.gain.setValueAtTime(0.86, t);
     master.connect(ctx.destination);
 
-    // 1. Fingertip paper lift
+    // 1. Crisp paper edge lift
     const s1 = ctx.createBufferSource();
     s1.buffer = noiseBuf;
     s1.playbackRate.setValueAtTime(1.26 * pitch, t);
@@ -716,7 +644,7 @@
     s2.connect(f2); f2.connect(g2); g2.connect(master);
     s2.start(t + 0.016, 0.02, 0.26);
 
-    // 3. Soft paper page settle (slightly fuller for hardcover close/open)
+    // 3. Soft paper settle
     const s3 = ctx.createBufferSource();
     s3.buffer = noiseBuf;
     s3.playbackRate.setValueAtTime(0.70 * pitch, t + 0.195);
@@ -741,22 +669,20 @@
     if (soundEnabled) playPageFlipSound(1, false);
   });
 
-  // ==================== DOM & 4 ZERO-FLICKER IMAGE POOLS ====================
+  // ==================== DOM & ZERO-FLICKER IMAGE POOLS ====================
   const bookStage = document.getElementById("bookStage");
-  const bookCanvas = document.getElementById("bookCanvas");
-  const slotLeft = document.getElementById("slotLeft");
-  const slotRight = document.getElementById("slotRight");
-  const turnLeaf = document.getElementById("turnLeaf");
-  const leafFront = document.getElementById("leafFront");
-  const leafBack = document.getElementById("leafBack");
-  const castLeft = document.getElementById("castLeft");
-  const castRight = document.getElementById("castRight");
-  const glossFront = document.getElementById("glossFront");
-  const glossBack = document.getElementById("glossBack");
-  const spineShadeLeft = document.getElementById("spineShadeLeft");
-  const leafSpineFront = document.getElementById("leafSpineFront");
-  const portraitQuick = document.getElementById("portraitQuick");
-  const turnHint = document.getElementById("turnHint");
+  const zoomWrap = document.getElementById("zoomWrap");
+  const bookFrame = document.getElementById("bookFrame");
+  const bookLeaf = document.getElementById("bookLeaf");
+  const underPool = document.getElementById("underPool");
+  const topPool = document.getElementById("topPool");
+  const underShadow = document.getElementById("underShadow");
+  const leafGloss = document.getElementById("leafGloss");
+  const edgeShade = document.getElementById("edgeShade");
+  const stageTip = document.getElementById("stageTip");
+  const halfRow = document.getElementById("halfRow");
+  const btnLeftHalf = document.getElementById("btnLeftHalf");
+  const btnRightHalf = document.getElementById("btnRightHalf");
   const progressFill = document.getElementById("progressFill");
   const pageNum = document.getElementById("pageNum");
   const stateTag = document.getElementById("stateTag");
@@ -767,11 +693,6 @@
   const tabScroll = document.getElementById("tabScroll");
   const scrollView = document.getElementById("scrollView");
   const tocList = document.getElementById("tocList");
-
-  const lb = document.getElementById("lightbox");
-  const lbScroll = document.getElementById("lbScroll");
-  const lbImg = document.getElementById("lbImg");
-  const lbTitle = document.getElementById("lbTitle");
 
   let useWebP = true;
   (function checkWebP() {
@@ -802,63 +723,51 @@
     return pic;
   }
 
-  function buildPool(containerEl, halfClass) {
-    const items = [];
-    SPREADS.forEach((sp, sIdx) => {
-      const div = document.createElement("div");
-      div.className = "pool-item " + halfClass;
-      div.appendChild(makePictureEl(sp, sIdx, sIdx <= 2));
-      containerEl.appendChild(div);
-      items.push(div);
-    });
-    return { items, activeIdx: -1 };
-  }
-
-  function setPoolActive(pool, idx) {
-    if (pool.activeIdx === idx) return;
-    if (pool.activeIdx >= 0) pool.items[pool.activeIdx].classList.remove("active");
-    if (idx >= 0) pool.items[idx].classList.add("active");
-    pool.activeIdx = idx;
-  }
-
-  // Left slot & Leaf-Back ALWAYS show LEFT halves (0..50%); Right slot & Leaf-Front ALWAYS show RIGHT halves (50..100%)!
-  const pLeft      = buildPool(document.getElementById("poolLeft"), "half-left");
-  const pRight     = buildPool(document.getElementById("poolRight"), "half-right");
-  const pLeafFront = buildPool(document.getElementById("poolLeafFront"), "half-right");
-  const pLeafBack  = buildPool(document.getElementById("poolLeafBack"), "half-left");
-
-  // Build Long-Scroll cards + 12-item TOC (封面 + 01..10 + 封底!)
+  const underItems = [];
+  const topItems = [];
   const scrollCards = [];
+
   SPREADS.forEach((sp, sIdx) => {
+    const uDiv = document.createElement("div");
+    uDiv.className = "pool-item";
+    uDiv.appendChild(makePictureEl(sp, sIdx, sIdx <= 2));
+    underPool.appendChild(uDiv);
+    underItems.push(uDiv);
+
+    const tDiv = document.createElement("div");
+    tDiv.className = "pool-item";
+    tDiv.appendChild(makePictureEl(sp, sIdx, sIdx <= 2));
+    topPool.appendChild(tDiv);
+    topItems.push(tDiv);
+
+    // Optional Long-Scroll card (clean, zero popup trap)
     const card = document.createElement("article");
     card.className = "a3-card";
     card.id = "spread-" + sIdx;
     const wrap = document.createElement("div");
     wrap.className = "a3-img-wrap";
     wrap.appendChild(makePictureEl(sp, sIdx, sIdx <= 1));
-    wrap.addEventListener("click", () => openLightbox(sIdx, "fit"));
     const bar = document.createElement("div");
     bar.className = "a3-bar";
-    bar.innerHTML =
-      '<div class="a3-bar-title"><strong>' + sp.title + '</strong></div>' +
-      '<button class="pill-btn" style="height:26px;font-size:11px">放大看图</button>';
-    bar.querySelector("button").addEventListener("click", () => openLightbox(sIdx, "fit"));
+    bar.innerHTML = '<div class="a3-bar-title"><strong>' + sp.title + '</strong></div><span>' + (sIdx + 1) + ' / ' + SPREADS.length + '</span>';
     card.appendChild(wrap);
     card.appendChild(bar);
     scrollView.appendChild(card);
     scrollCards.push(card);
   });
 
+  // 12-item TOC (封面 A4 + 01..10 整页 A3 + 封底 A4)
   const tocBtns = [];
-  STATE_META.forEach((m, st) => {
+  BOOK_PAGES.forEach((pg, st) => {
     const tb = document.createElement("button");
     tb.className = "toc-btn" + (st === 0 ? " active" : "");
-    tb.textContent = st === 0 ? "封面（合上 A4）" : (st === MAX_STATE ? "封底（合上 A4 · 联系方式）" : m.title + "（展开 A3）");
+    tb.textContent = st === 0 ? "封面（A4）" : (st === MAX_STATE ? "封底（A4 · 联系方式）" : pg.title + "（整页 A3）");
     tb.addEventListener("click", () => {
       closeDrawer();
       if (appMode === "scroll") {
-        scrollCards[m.spreadIdx].scrollIntoView({ behavior: "smooth", block: "start" });
+        scrollCards[pg.spreadIdx].scrollIntoView({ behavior: "smooth", block: "start" });
       } else {
+        setHalfZoom(null, false);
         flipTo(st, true);
       }
     });
@@ -872,10 +781,10 @@
     function step() {
       if (s >= SPREADS.length) return;
       const idx = s++;
-      [pLeft, pRight, pLeafFront, pLeafBack].forEach((pool) => {
-        const im = pool.items[idx].querySelector("img");
-        if (im) im.loading = "eager";
-      });
+      const uImg = underItems[idx].querySelector("img");
+      const tImg = topItems[idx].querySelector("img");
+      if (uImg) uImg.loading = "eager";
+      if (tImg) tImg.loading = "eager";
       const pre = new Image();
       pre.decoding = "async";
       pre.onload = () => {
@@ -890,151 +799,170 @@
   if (document.readyState === "complete") preloadAllSpreads();
   else window.addEventListener("load", preloadAllSpreads, { once: true });
 
-  // ==================== FOLDABLE A4 <-> A3 3D BOOK PHYSICS ENGINE ====================
+  // ==================== SEAMLESS WHOLE-SHEET ENGINE + 1-TAP IN-PLACE LEFT/RIGHT HALF ZOOM ====================
   let appMode = "book";
   let isLandscape = window.innerWidth > window.innerHeight;
-  let pos = 0.0;        // Continuous float in [0, 11]: 0=A4 Front Cover, 1..10=A3 Spreads, 11=A4 Back Cover!
+  let pos = 0.0;       // Continuous float in [0, 11]: 0=A4 Cover, 1..10=Seamless A3, 11=A4 Back Cover!
   let targetPos = 0;
   let rafId = 0;
   let lastFrameT = 0;
-  let hintDismissed = false;
-  let closedBoostScale = 1.0; // On tall portrait phones, closed A4 cover displays slightly larger (~1.38x) and breathes out to full-width A3!
+  let introHintDone = false;
 
-  function layoutBook() {
+  // Dynamic computed layout dimensions
+  let a3W = 374, a3H = 264;
+  let a4W = 276, a4H = 390;
+  let stageAvailW = 374, stageAvailH = 600;
+
+  // In-place left/right half zoom state: null | "left" | "right"
+  // ZERO modal popup! Tap anywhere on screen ONCE -> exits straight back to full A3!
+  let focusSide = null;
+
+  let shownTopS = -1, shownTopCrop = "";
+  let shownUnderS = -1, shownUnderCrop = "";
+
+  function showPoolSlot(items, prevS, prevCrop, pgObj) {
+    if (!pgObj) {
+      if (prevS >= 0) items[prevS].classList.remove("active");
+      return [-1, ""];
+    }
+    const s = pgObj.spreadIdx;
+    const c = pgObj.crop;
+    if (prevS === s && prevCrop === c) return [s, c];
+    if (prevS >= 0 && prevS !== s) items[prevS].classList.remove("active");
+    items[s].className = "pool-item active " + c;
+    return [s, c];
+  }
+
+  function computeSizes() {
     if (appMode !== "book") return;
     isLandscape = window.innerWidth > window.innerHeight;
     const rect = bookStage.getBoundingClientRect();
-    const padX = isLandscape ? 24 : 16;
-    const padY = isLandscape ? 12 : 76;
-    const availW = Math.max(240, rect.width - padX);
-    const availH = Math.max(160, rect.height - padY);
+    const padX = isLandscape ? 24 : 14;
+    const padY = isLandscape ? 12 : 18;
+    stageAvailW = Math.max(240, rect.width - padX);
+    stageAvailH = Math.max(160, rect.height - padY);
 
-    // Base A3 canvas dimensions
-    const aspect = 420 / 297;
-    let w = availW;
-    let h = w / aspect;
-    if (h > availH) {
-      h = availH;
-      w = h * aspect;
-    }
-    bookCanvas.style.width = Math.round(w) + "px";
-    bookCanvas.style.height = Math.round(h) + "px";
+    // 1. Open Seamless A3 size (420:297)
+    const a3Aspect = 420 / 297;
+    let w3 = stageAvailW;
+    let h3 = w3 / a3Aspect;
+    if (h3 > stageAvailH) { h3 = stageAvailH; w3 = h3 * a3Aspect; }
+    a3W = Math.round(w3);
+    a3H = Math.round(h3);
 
-    // On tall portrait phones, scale closed A4 cover/back-cover cleanly up so it feels grand & readable,
-    // while never exceeding available stage width or height!
-    if (!isLandscape) {
-      const halfW = w * 0.5;
-      const maxScaleW = (availW * 0.82) / Math.max(1, halfW);
-      const maxScaleH = (availH * 0.94) / Math.max(1, h);
-      closedBoostScale = Math.max(1.0, Math.min(1.48, maxScaleW, maxScaleH));
+    // 2. Closed A4 Cover/Back-Cover size (210:297)
+    const a4Aspect = 210 / 297;
+    if (isLandscape) {
+      // In landscape, closed A4 matches exact opened A3 height (physically exact folded A3 -> A4!)
+      a4H = a3H;
+      a4W = Math.round(a4H * a4Aspect);
     } else {
-      closedBoostScale = 1.0;
+      // On portrait phone, closed A4 fills a grand, crisp centered proportion (~74% width, never overflowing height!)
+      let w4 = Math.min(stageAvailW * 0.78, 340);
+      let h4 = w4 / a4Aspect;
+      if (h4 > stageAvailH * 0.90) { h4 = stageAvailH * 0.90; w4 = h4 * a4Aspect; }
+      a4W = Math.round(w4);
+      a4H = Math.round(h4);
     }
+
     renderBook(pos);
+    applyHalfZoomTransform(false);
+  }
+
+  function applyHalfZoomTransform(animate) {
+    zoomWrap.classList.toggle("no-trans", !animate);
+    if (!focusSide) {
+      zoomWrap.style.transform = "scale(1) translate3d(0, 0, 0)";
+      btnLeftHalf.classList.remove("active");
+      btnRightHalf.classList.remove("active");
+      if (introHintDone) stageTip.classList.add("hidden");
+      return;
+    }
+    // Zoom cleanly so the chosen half fills ~95% of mobile width & fits comfortably vertically with ZERO clipping!
+    const halfW = Math.max(1, a3W * 0.5);
+    const maxScaleW = (stageAvailW * 0.96) / halfW;
+    const maxScaleH = (stageAvailH * 0.94) / Math.max(1, a3H);
+    const z = Math.max(1.25, Math.min(1.96, maxScaleW, maxScaleH));
+    // Bring left half center (-25% of a3W) or right half center (+25% of a3W) to DEAD CENTER!
+    const txPct = focusSide === "left" ? 25 : -25;
+    zoomWrap.style.transform = "scale(" + z.toFixed(4) + ") translate3d(" + txPct + "%, 0, 0)";
+    btnLeftHalf.classList.toggle("active", focusSide === "left");
+    btnRightHalf.classList.toggle("active", focusSide === "right");
+    stageTip.textContent = "轻点画面任意处，立即退回整页继续翻书";
+    stageTip.classList.remove("hidden");
+  }
+
+  function setHalfZoom(side, animate) {
+    // Only allow left/right half zoom on open A3 pages (1..10)
+    if (side && (targetPos === 0 || targetPos === MAX_STATE)) side = null;
+    if (side && side === focusSide) side = null; // Tapping active button again exits cleanly!
+    focusSide = side;
+    if (focusSide) {
+      // Snap cleanly to resting page if mid-animation
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      pos = targetPos;
+      renderBook(pos);
+    }
+    applyHalfZoomTransform(animate !== false);
   }
 
   function updateHUD(st) {
     const idx = Math.max(0, Math.min(MAX_STATE, st));
-    const m = STATE_META[idx];
-    pageNum.textContent = m.num;
-    stateTag.textContent = m.tag;
-    pageTitle.textContent = m.title;
+    const pg = BOOK_PAGES[idx];
+    pageNum.textContent = pg.num;
+    stateTag.textContent = pg.tag;
+    pageTitle.textContent = pg.title;
     progressFill.style.width = (((idx + 1) / (MAX_STATE + 1)) * 100).toFixed(1) + "%";
     prevBtn.disabled = idx <= 0;
     nextBtn.disabled = idx >= MAX_STATE;
-    prevBtn.textContent = idx === 1 ? "合回封面" : (idx === MAX_STATE ? "展开第10页" : "上一页");
-    nextBtn.textContent = idx === 0 ? "翻开封面" : (idx === MAX_STATE - 1 ? "合上封底" : "下一页");
-    portraitQuick.classList.toggle("hidden-closed", idx === 0 || idx === MAX_STATE);
+    prevBtn.textContent = idx === 1 ? "合回封面" : (idx === MAX_STATE ? "返回第10页" : "上一页");
+    nextBtn.textContent = idx === 0 ? "翻开封面" : (idx === MAX_STATE - 1 ? "翻至封底" : "下一页");
+    halfRow.classList.toggle("hidden", pg.isA4);
     tocBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
   }
 
-  // Pure deterministic renderer for ANY continuous float `p ∈ [0, 11]`!
+  // Pure deterministic renderer:
+  //   0 -> 1   : A4 Front Cover smoothly unfolds & turns whole around left edge -> Seamless A3 Page 01
+  //   1 -> 10  : Seamless Whole A3 sheet turns whole around left edge (ZERO center line / ZERO center fold!)
+  //   10 -> 11 : Seamless Whole A3 Page 10 turns off -> smoothly folds into centered A4 Back Cover!
   function renderBook(p) {
     const clamped = Math.max(0, Math.min(MAX_STATE, p));
 
-    // Smooth center-shift & portrait closed-A4 scale:
-    //   p = 0      -> shiftX = -25% (Front Cover dead-center!), scale = closedBoostScale
-    //   p = 1..10  -> shiftX =   0% (Open A3 dead-center!),     scale = 1.0
-    //   p = 11     -> shiftX = +25% (Back Cover dead-center!),  scale = closedBoostScale
-    let shiftPct = 0;
+    // Smoothly morph book dimensions between A4 Cover/Back and Full Seamless A3 (ALWAYS dead-center!)
     let closedness = 0;
-    if (clamped < 1) {
-      closedness = 1 - clamped;
-      shiftPct = -25 * closedness;
-    } else if (clamped > MAX_STATE - 1) {
-      closedness = clamped - (MAX_STATE - 1);
-      shiftPct = 25 * closedness;
-    }
-    const sc = 1 + (closedBoostScale - 1) * closedness;
-    bookCanvas.style.transform = "scale(" + sc.toFixed(4) + ") translate3d(" + shiftPct.toFixed(3) + "%, 0, 0)";
+    if (clamped < 1) closedness = 1 - clamped;
+    else if (clamped > MAX_STATE - 1) closedness = clamped - (MAX_STATE - 1);
 
-    // Case 1: Fully resting on Closed A4 Back Cover (p === 11)
-    if (clamped >= MAX_STATE - 0.0005) {
-      slotLeft.classList.remove("slot-hidden");
-      slotRight.classList.add("slot-hidden");
-      turnLeaf.style.visibility = "hidden";
-      setPoolActive(pLeft, 0); // Spread 0 LEFT = Back Cover!
-      setPoolActive(pRight, -1);
-      spineShadeLeft.style.opacity = "0";
-      castLeft.style.opacity = "0";
-      castRight.style.opacity = "0";
-      return;
-    }
+    const curW = a3W + (a4W - a3W) * closedness;
+    const curH = a3H + (a4H - a3H) * closedness;
+    bookFrame.style.width = Math.round(curW) + "px";
+    bookFrame.style.height = Math.round(curH) + "px";
 
-    const base = Math.floor(clamped); // 0..10
-    const t = clamped - base;         // 0..1
+    const base = Math.min(MAX_STATE, Math.floor(clamped));
+    const t = clamped - base;
     const isMoving = t > 0.0005;
 
-    // Static LEFT half slot:
-    //   base === 0 -> hidden (no left page yet; turning leaf's back face will land on left!)
-    //   base >= 1  -> shows Spread `base` LEFT half!
-    if (base === 0) {
-      slotLeft.classList.add("slot-hidden");
-      setPoolActive(pLeft, -1);
+    [shownTopS, shownTopCrop] = showPoolSlot(topItems, shownTopS, shownTopCrop, BOOK_PAGES[base]);
+    if (isMoving && base + 1 <= MAX_STATE) {
+      [shownUnderS, shownUnderCrop] = showPoolSlot(underItems, shownUnderS, shownUnderCrop, BOOK_PAGES[base + 1]);
     } else {
-      slotLeft.classList.remove("slot-hidden");
-      setPoolActive(pLeft, base);
-      spineShadeLeft.style.opacity = "1";
+      [shownUnderS, shownUnderCrop] = showPoolSlot(underItems, shownUnderS, shownUnderCrop, null);
     }
 
-    // Static RIGHT half slot:
-    //   Only visible while turning (`isMoving`) AND there is a next right page (`base <= 9`, i.e., NOT closing after page 10!)
-    if (isMoving && base <= MAX_STATE - 2) {
-      slotRight.classList.remove("slot-hidden");
-      setPoolActive(pRight, base + 1);
-    } else {
-      slotRight.classList.add("slot-hidden");
-      setPoolActive(pRight, -1);
-    }
+    // Whole-sheet 3D rotation around FAR LEFT EDGE (0deg -> -174deg)
+    const angle = -t * 174;
+    bookLeaf.style.transform = isMoving ? ("rotateY(" + angle.toFixed(2) + "deg)") : "rotateY(0deg)";
 
-    // Double-sided 3D Turning Leaf:
-    //   Front face = Spread `base` RIGHT half (for base=0 -> Front Cover; for base=1..10 -> Spread base Right!)
-    //   Back  face = Spread `base + 1` LEFT half (for base=0..9 -> Spread base+1 Left; for base=10 -> Spread 0 Left = Back Cover!)
-    turnLeaf.style.visibility = "visible";
-    setPoolActive(pLeafFront, base);
-    setPoolActive(pLeafBack, base === MAX_STATE - 1 ? 0 : (base + 1));
+    // Subtle left edge shade on inner pages, super clean flat look on closed cover/back
+    edgeShade.style.opacity = (base === 0 || base === MAX_STATE) && !isMoving ? "0" : "1";
 
-    // Remove inner spine shadow when resting flat on closed Front Cover so cover looks clean & flat
-    leafSpineFront.style.opacity = (base === 0 && !isMoving) ? "0" : "1";
+    // Curved coated-paper gloss on turning sheet
+    const midBell = Math.sin(t * Math.PI);
+    leafGloss.style.opacity = (midBell * 0.92).toFixed(3);
 
-    // Rotate 0deg -> -180deg around exact center spine!
-    const angle = -t * 180;
-    turnLeaf.style.transform = isMoving ? ("rotateY(" + angle.toFixed(2) + "deg)") : "rotateY(0deg)";
-
-    // Belt-and-suspenders iOS Safari backface guard at exactly 90deg (t = 0.5)
-    leafFront.style.visibility = t <= 0.5 ? "visible" : "hidden";
-    leafBack.style.visibility  = t >  0.5 ? "visible" : "hidden";
-
-    // Specular paper curl highlight peaks smoothly around 45°..135°
-    const sheen = Math.sin(t * Math.PI);
-    glossFront.style.opacity = (t <= 0.5 ? sheen * 0.92 : 0).toFixed(3);
-    glossBack.style.opacity  = (t >  0.5 ? sheen * 0.92 : 0).toFixed(3);
-
-    // Cast shadows on left & right static pages as the turning leaf hovers above them
-    castRight.style.opacity = (isMoving && t < 0.5 && base <= MAX_STATE - 2)
-      ? ((1 - t * 2) * 0.85).toFixed(3) : "0";
-    castLeft.style.opacity  = (isMoving && t > 0.5 && base >= 1)
-      ? (((t - 0.5) * 2) * 0.78).toFixed(3) : "0";
+    // Dynamic cast shadow on revealed page underneath
+    const underOp = isMoving ? Math.pow(1 - t, 0.72) * 0.84 : 0;
+    underShadow.style.opacity = underOp.toFixed(3);
   }
 
   function stepAnimation(now) {
@@ -1052,33 +980,34 @@
       return;
     }
 
-    // Crisp ~360ms realistic book-turn curve synced with paper swoosh audio
+    // Crisp ~350ms physical coated-paper turn synced with audio
     const factor = 1 - Math.exp(-13.8 * dt);
     let step = diff * factor;
-    const minStep = 1.85 * dt;
+    const minStep = 1.80 * dt;
     if (Math.abs(step) < minStep) step = Math.sign(diff) * Math.min(Math.abs(diff), minStep);
     pos += step;
     renderBook(pos);
     rafId = requestAnimationFrame(stepAnimation);
   }
 
-  function dismissHint() {
-    if (!hintDismissed) {
-      hintDismissed = true;
-      turnHint.classList.add("hidden");
+  function dismissIntroHint() {
+    if (!introHintDone) {
+      introHintDone = true;
+      if (!focusSide) stageTip.classList.add("hidden");
     }
   }
 
   function flipTo(destSt, withSound) {
+    // Always exit half-zoom smoothly if turning pages!
+    if (focusSide) setHalfZoom(null, true);
     const clamped = Math.max(0, Math.min(MAX_STATE, Math.round(destSt)));
     const curRound = Math.round(pos);
     if (clamped === targetPos && Math.abs(pos - clamped) < 0.004) return;
 
-    dismissHint();
+    dismissIntroHint();
     const dir = clamped >= pos ? 1 : -1;
     const involvesCover = (curRound === 0 || clamped === 0 || curRound === MAX_STATE || clamped === MAX_STATE);
 
-    // Multi-page TOC jump: land 1 page prior and perform ONE crisp realistic turn into destination!
     if (Math.abs(clamped - pos) > 1.05) {
       pos = clamped > pos ? (clamped - 1) : (clamped + 1);
     }
@@ -1094,34 +1023,51 @@
     }
   }
 
-  // ==================== 1:1 INTERRUPTIBLE FINGER DRAG & TAP ====================
+  // ==================== 1:1 FINGER DRAG + ONE-TAP EXIT FROM HALF-ZOOM ====================
   let dragId = null;
-  let dragStartX = 0, dragStartT = 0;
+  let dragStartX = 0, dragStartY = 0, dragStartT = 0;
   let dragStartPos = 0, dragAnchor = 0;
   let isDragging = false;
+  let startedZoomed = false;
 
   bookStage.addEventListener("pointerdown", (e) => {
-    if (e.target.closest && e.target.closest(".portrait-quick")) return;
     if (dragId !== null) return;
-    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
     dragId = e.pointerId;
     try { bookStage.setPointerCapture(e.pointerId); } catch (err) {}
     dragStartX = e.clientX;
+    dragStartY = e.clientY;
     dragStartT = performance.now();
-    dragStartPos = pos;
-    dragAnchor = Math.round(pos);
+    startedZoomed = !!focusSide;
     isDragging = false;
+
+    if (!startedZoomed) {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      dragStartPos = pos;
+      dragAnchor = Math.round(pos);
+    }
   });
 
   bookStage.addEventListener("pointermove", (e) => {
     if (e.pointerId !== dragId) return;
     const dx = e.clientX - dragStartX;
-    if (!isDragging && Math.abs(dx) < 6) return;
+    if (!isDragging && Math.abs(dx) < 8) return;
     isDragging = true;
-    dismissHint();
 
-    const span = Math.max(150, bookCanvas.clientWidth * 0.65);
-    let nextP = Math.max(0, Math.min(MAX_STATE, dragStartPos - dx / span));
+    // If user swipes horizontally while zoomed in -> cleanly exit zoom & start turning right away!
+    if (startedZoomed) {
+      if (Math.abs(dx) > 28) {
+        startedZoomed = false;
+        setHalfZoom(null, true);
+        dragStartX = e.clientX;
+        dragStartPos = pos;
+        dragAnchor = Math.round(pos);
+      }
+      return;
+    }
+
+    dismissIntroHint();
+    const span = Math.max(150, bookFrame.clientWidth * 0.70);
+    const nextP = Math.max(0, Math.min(MAX_STATE, dragStartPos - dx / span));
     const lo = Math.max(0, Math.floor(dragStartPos) - (dragStartPos === Math.floor(dragStartPos) ? 1 : 0));
     const hi = Math.min(MAX_STATE, Math.ceil(dragStartPos) + (dragStartPos === Math.ceil(dragStartPos) ? 1 : 0));
     pos = Math.max(lo, Math.min(hi, nextP));
@@ -1134,19 +1080,24 @@
     const dt = Math.max(1, performance.now() - dragStartT);
     const dx = e.clientX - dragStartX;
 
+    // RULE #2: When in "看左半页 / 看右半页" view, tapping ANYWHERE on the page ONCE immediately exits back to full A3!
+    if (startedZoomed) {
+      if (Math.abs(dx) < 28) {
+        setHalfZoom(null, true);
+      }
+      return;
+    }
+
+    // Simple tap in normal page-flip mode (ZERO modal popup trap!):
     if (!isDragging && Math.abs(dx) < 12 && dt < 280) {
       const rect = bookStage.getBoundingClientRect();
       const relX = (e.clientX - rect.left) / Math.max(1, rect.width);
-      // On Front Cover (0), tapping right or center opens the cover!
-      if (dragAnchor === 0 && relX > 0.35) { flipTo(1, true); return; }
-      // On Back Cover (11), tapping left or center opens back to page 10!
-      if (dragAnchor === MAX_STATE && relX < 0.65) { flipTo(MAX_STATE - 1, true); return; }
-      if (relX > 0.68) flipTo(dragAnchor + 1, true);
-      else if (relX < 0.32) flipTo(dragAnchor - 1, true);
-      else {
-        const m = STATE_META[dragAnchor];
-        openLightbox(m.spreadIdx, dragAnchor === 0 ? "right" : (dragAnchor === MAX_STATE ? "left" : "fit"));
-      }
+      // On Front Cover -> tap right/center opens cover; on Back Cover -> tap left/center returns to page 10
+      if (dragAnchor === 0) { if (relX > 0.25) flipTo(1, true); return; }
+      if (dragAnchor === MAX_STATE) { if (relX < 0.75) flipTo(MAX_STATE - 1, true); return; }
+      // On A3 inner pages: tap right half edge = next, tap left half edge = prev (NEVER opens a trapping modal!)
+      if (relX > 0.62) flipTo(dragAnchor + 1, true);
+      else if (relX < 0.38) flipTo(dragAnchor - 1, true);
       return;
     }
 
@@ -1171,53 +1122,12 @@
 
   prevBtn.addEventListener("click", () => flipTo(targetPos - 1, true));
   nextBtn.addEventListener("click", () => flipTo(targetPos + 1, true));
-  document.getElementById("quickLeftBtn").addEventListener("click", () => openLightbox(STATE_META[targetPos].spreadIdx, "left"));
-  document.getElementById("quickRightBtn").addEventListener("click", () => openLightbox(STATE_META[targetPos].spreadIdx, "right"));
+  btnLeftHalf.addEventListener("click", () => setHalfZoom("left", true));
+  btnRightHalf.addEventListener("click", () => setHalfZoom("right", true));
 
-  // ==================== SMART LIGHTBOX ZOOM ====================
-  let lbDesiredFocus = "fit";
-  function openLightbox(sIdx, focus) {
-    lbDesiredFocus = focus || "fit";
-    lbTitle.textContent = SPREADS[sIdx].title;
-    lb.classList.add("open");
-    const src = bestSpreadSrc(sIdx);
-    if (lbImg.getAttribute("src") !== src) {
-      lbImg.onload = () => applyLightboxFocus(lbDesiredFocus);
-      lbImg.src = src;
-    }
-    applyLightboxFocus(lbDesiredFocus);
-  }
-  function applyLightboxFocus(focus) {
-    lbDesiredFocus = focus;
-    if (focus === "fit") {
-      lbImg.classList.remove("read-zoom");
-      lbScroll.classList.add("fit-center");
-      lbScroll.scrollLeft = 0;
-      lbScroll.scrollTop = 0;
-    } else {
-      lbImg.classList.add("read-zoom");
-      lbScroll.classList.remove("fit-center");
-      const scrollNow = () => {
-        void lbScroll.offsetWidth;
-        const maxL = Math.max(0, lbScroll.scrollWidth - lbScroll.clientWidth);
-        lbScroll.scrollLeft = focus === "right" ? maxL : 0;
-        lbScroll.scrollTop = 0;
-      };
-      scrollNow();
-      requestAnimationFrame(scrollNow);
-    }
-  }
-  document.getElementById("lbLeftBtn").addEventListener("click", () => applyLightboxFocus("left"));
-  document.getElementById("lbRightBtn").addEventListener("click", () => applyLightboxFocus("right"));
-  document.getElementById("lbFitBtn").addEventListener("click", () => applyLightboxFocus("fit"));
-  document.getElementById("lbCloseBtn").addEventListener("click", () => lb.classList.remove("open"));
-  lbImg.addEventListener("click", () => {
-    if (lbImg.classList.contains("read-zoom")) applyLightboxFocus("fit");
-    else applyLightboxFocus("left");
-  });
-
-  // ==================== MODE SWITCH & DRAWER & ORIENTATION ====================
+  // ==================== MODE SWITCH & DRAWER ====================
   function setMode(m) {
+    if (focusSide) setHalfZoom(null, false);
     appMode = m;
     document.body.classList.toggle("book-mode", m === "book");
     tabBook.classList.toggle("active", m === "book");
@@ -1225,9 +1135,9 @@
     tabBook.setAttribute("aria-selected", String(m === "book"));
     tabScroll.setAttribute("aria-selected", String(m === "scroll"));
     if (m === "book") {
-      requestAnimationFrame(() => layoutBook());
+      requestAnimationFrame(() => computeSizes());
     } else {
-      const sc = scrollCards[STATE_META[targetPos].spreadIdx];
+      const sc = scrollCards[BOOK_PAGES[targetPos].spreadIdx];
       if (sc) requestAnimationFrame(() => sc.scrollIntoView({ behavior: "auto", block: "start" }));
     }
   }
@@ -1243,22 +1153,19 @@
   backdrop.addEventListener("click", closeDrawer);
 
   window.addEventListener("keydown", (e) => {
-    if (lb.classList.contains("open")) {
-      if (e.key === "Escape") lb.classList.remove("open");
-      return;
-    }
     if (appMode === "book") {
+      if (e.key === "Escape" && focusSide) { setHalfZoom(null, true); return; }
       if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); flipTo(targetPos + 1, true); }
       else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); flipTo(targetPos - 1, true); }
     }
   });
-  window.addEventListener("resize", layoutBook);
-  window.addEventListener("orientationchange", () => setTimeout(layoutBook, 120));
+  window.addEventListener("resize", computeSizes);
+  window.addEventListener("orientationchange", () => setTimeout(computeSizes, 120));
 
-  // Initial mount on Folded A4 Front Cover (pos = 0)
+  // Initial mount on Centered A4 Front Cover (pos = 0)
   updateHUD(0);
-  layoutBook();
-  setTimeout(() => dismissHint(), 4200);
+  computeSizes();
+  setTimeout(() => dismissIntroHint(), 4200);
 })();
 </script>
 </body>
